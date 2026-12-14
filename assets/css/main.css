@@ -1466,7 +1466,8 @@ input[type="submit"]:focus-visible {
 
 #header .logo,
 #header .content,
-#header nav {
+#header nav,
+#header .proof {
 	position: relative;
 	z-index: 1;
 }
@@ -1583,7 +1584,7 @@ input[type="submit"]:focus-visible {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-	border: solid 1px var(--line);
+	border: solid 1px var(--line-strong);
 	border-radius: 2px;
 	flex-wrap: wrap;
 	justify-content: center;
@@ -1593,7 +1594,7 @@ input[type="submit"]:focus-visible {
 	padding: 0;
 	border-left: solid 1px var(--line);
 	flex: 1 1 auto;
-	min-width: 10rem;
+	min-width: 0;
 }
 
 #header nav ul li:first-child { border-left: 0; }
@@ -1602,13 +1603,14 @@ input[type="submit"]:focus-visible {
 	display: block;
 	height: 2.75rem;
 	line-height: 2.75rem;
-	padding: 0 1.25rem;
+	padding: 0 1.1rem;
+	white-space: nowrap;
 	font-family: var(--mono);
 	font-size: max(11px, 0.7rem);
 	font-weight: 400;
-	letter-spacing: 0.25em;
+	letter-spacing: 0.2em;
 	text-transform: uppercase;
-	color: var(--muted);
+	color: var(--text);
 	border-bottom: none;
 	transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1630,7 +1632,8 @@ input[type="submit"]:focus-visible {
 	#header .logo,
 	#header .content .inner h1,
 	#header .content .inner p,
-	#header nav { animation: none; }
+	#header nav,
+	#header .proof { animation: none; }
 	#header .logo:hover { transform: none; }
 }
 
@@ -1722,6 +1725,7 @@ input[type="submit"]:focus-visible {
 	margin: 0 0 1.75rem;
 	overflow: hidden;
 	cursor: crosshair;
+	touch-action: pan-y; /* horizontal drags play the scope; vertical ones still scroll */
 }
 
 .bio-scope canvas {
@@ -1742,38 +1746,7 @@ input[type="submit"]:focus-visible {
 	pointer-events: none;
 }
 
-/* How-I-work principles */
-.principles {
-	list-style: none;
-	width: 100%;
-	padding: 0;
-	margin: 0 0 1.75rem;
-	border-top: 1px solid var(--line);
-}
-
-.principles li {
-	display: flex;
-	align-items: baseline;
-	gap: 1.25rem;
-	padding: 0.8rem 0.25rem;
-	border-bottom: 1px solid var(--line);
-	font-size: 0.94rem;
-	line-height: 1.6;
-	color: var(--muted);
-}
-
-.principles li span {
-	flex: 0 0 7.5rem;
-	font-family: var(--mono);
-	font-size: max(11px, 0.68rem);
-	letter-spacing: 0.22em;
-	text-transform: uppercase;
-	color: var(--gold);
-}
-
 @media screen and (max-width: 540px) {
-	.principles li { flex-direction: column; gap: 0.25rem; }
-	.principles li span { flex: 0 0 auto; } /* basis is a height once the row stacks */
 	.bio-scope { height: 180px; }
 	.bio-scope-label { letter-spacing: 0.1em; right: 0.9rem; }
 }
@@ -1803,8 +1776,8 @@ input[type="submit"]:focus-visible {
 	border-color: var(--gold);
 }
 
-/* Resume: the primary action in Who I Am */
-#intro .button {
+/* The one gold action in a view */
+#main article .button.primary {
 	background-color: var(--gold);
 	border-color: var(--gold);
 	color: #131110 !important;
@@ -1812,7 +1785,7 @@ input[type="submit"]:focus-visible {
 	font-weight: 700;
 }
 
-#intro .button:hover {
+#main article .button.primary:hover {
 	background-color: #e5b355;
 	border-color: #e5b355;
 	color: #131110 !important;
@@ -2043,27 +2016,31 @@ label {
 	#header .content .inner h1 { font-size: 2.3rem; }
 	#header .content .inner .hero-lede { font-size: 1.02rem; }
 
-	#header nav { width: 100%; max-width: 312px; }
+	#header nav { width: 100%; max-width: 344px; }
 
 	#header nav ul {
-		flex-direction: column;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
 		width: 100%;
-		max-width: 300px;
+		max-width: none;
 		margin: 0 auto;
 	}
 
 	#header nav ul li {
-		border-left: 0;
-		border-top: 1px solid var(--line);
 		min-width: 0;
 		width: 100%;
+		border-left: 0;
+		border-top: 0;
 	}
 
-	#header nav ul li:first-child { border-top: 0; }
+	#header nav ul li:nth-child(even) { border-left: 1px solid var(--line); }
+	#header nav ul li:nth-child(n+3) { border-top: 1px solid var(--line); }
 
 	#header nav ul li a {
-		height: 3rem;
-		line-height: 3rem;
+		height: 44px;
+		line-height: 44px;
+		padding: 0 0.25rem;
+		letter-spacing: 0.14em;
 		text-align: center;
 	}
 
@@ -2097,10 +2074,12 @@ ul.icons li a:focus-visible { border-radius: 100%; }
 	padding: 1.5rem;
 	text-align: center;
 	font-family: var(--mono);
-	font-size: max(10px, 0.65rem);
+	font-size: max(11px, 0.65rem);
 	letter-spacing: 0.2em;
-	color: #59503f;
+	text-transform: uppercase; /* a short label, so it takes the label voice */
+	color: var(--muted);
 }
+#footer p { margin: 0; }
 
 /* Projects -> Contact trail */
 .project-cta {
@@ -2142,8 +2121,8 @@ ul.icons li a:focus-visible { border-radius: 100%; }
 	letter-spacing: 0.18em;
 	text-transform: uppercase;
 }
-.panel-shortcut a { color: var(--gold); border-bottom: none; padding: 0.9rem 0; display: inline-block; }
-.panel-shortcut a:hover { color: #e5b355; }
+.panel-shortcut a { color: var(--text); border-bottom: none; padding: 0.9rem 0; display: inline-block; }
+.panel-shortcut a:hover { color: var(--gold); }
 
 /* Project groups: the three kinds of work are the layout */
 #main article .project-group {
@@ -2166,11 +2145,139 @@ ul.icons li a:focus-visible { border-radius: 100%; }
 #work .goals li:hover .project-dest { color: var(--gold); }
 
 /* Contact: outcome in words, and what happens next */
-.form-status { margin: 0 0 0.5rem; color: var(--text); font-size: 1rem; min-height: 1.75em; }
+#main article .form-status { margin: 0 0 0.5rem; color: var(--text); font-size: 1rem; min-height: 1.75em; }
 .form-status:empty { display: none; }
 #main article .form-note { margin: 0 0 1.75rem; font-size: 0.9rem; }
 
 @media screen and (max-width: 736px) {
 	#main article .close.close-top { top: 1rem; right: 0.75rem; }
 	#main article h2.major { max-width: calc(100% - 6rem); }
+}
+
+/* ---- Second critique: endings, routes, phone reading -------------- */
+
+/* Each view ends with its ways forward, not only Close */
+.panel-actions {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	padding: 0;
+	margin: 0;
+}
+.panel-actions li { padding: 0; }
+#main article .project-cta { margin: 2rem 0 1rem; color: var(--text); font-size: 1.05rem; }
+#contact .panel-shortcut { margin: 0 0 0.75rem; }
+
+/* Jump row for the three project groups */
+.group-index {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0 0 2rem;
+}
+.group-index button {
+	padding: 0 1rem;
+	letter-spacing: 0.16em;
+	text-indent: 0.16em;
+	color: var(--muted) !important;
+}
+.group-index button:hover { color: var(--gold) !important; }
+#main article .project-group { scroll-margin-top: 1rem; }
+#main article .project-group:focus { outline: none; }
+#main article .group-index + .project-group { margin-top: 0; }
+
+@media screen and (max-width: 736px) {
+	/* Reading size floor: the template's root shrinks to 11pt here */
+	#work .goals li p:not(.project-tags):not(.project-dest) { font-size: max(15px, 0.94rem); }
+	.panel-actions li, .panel-actions .button { width: 100%; }
+	.group-index button { flex: 1 1 100%; }
+}
+
+/* ---- Impressiveness pass: proof, instrument, weight ---------------- */
+
+/* Landing proof row: one real screenshot per kind of work */
+#header .proof {
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1rem;
+	width: 100%;
+	max-width: 37rem;
+	margin: 1.75rem auto 0;
+	padding: 0;
+	text-align: left;
+	animation: rise 0.8s ease 0.9s both;
+}
+#header .proof li { padding: 0; }
+#header .proof a {
+	display: block;
+	border-bottom: none;
+	color: var(--muted);
+}
+#header .proof img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 8 / 5;
+	object-fit: cover;
+	object-position: top center;
+	border: 1px solid var(--line);
+	border-radius: 3px;
+	margin: 0 0 0.6rem;
+	transition: border-color 0.25s ease, transform 0.25s ease;
+}
+#header .proof-kind,
+#header .proof-count { display: block; }
+#header .proof-kind {
+	font-family: var(--mono);
+	font-size: max(11px, 0.68rem);
+	letter-spacing: 0.14em;
+	line-height: 1.5;
+	text-transform: uppercase;
+	color: var(--text);
+	transition: color 0.2s ease;
+}
+#header .proof-count { font-size: max(12px, 0.8rem); line-height: 1.4; margin-top: 0.2rem; }
+#header .proof a:hover img { border-color: var(--gold-soft); transform: translateY(-2px); }
+#header .proof a:hover .proof-kind { color: var(--gold); }
+
+/* Scope: instruction and the opt-in sound switch */
+.scope-hint {
+	position: absolute;
+	left: 0.9rem;
+	top: 0.85rem;
+	font-family: var(--mono);
+	font-size: max(11px, 0.62rem);
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: rgba(233, 218, 189, 0.62);
+	pointer-events: none;
+}
+.bio-scope .scope-sound {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	padding: 0 0.9rem;
+	letter-spacing: 0.16em;
+	text-indent: 0.16em;
+	background: rgba(14, 12, 10, 0.7);
+	color: var(--muted) !important;
+}
+.bio-scope .scope-sound[aria-pressed="true"] {
+	border-color: var(--gold);
+	color: var(--gold) !important;
+}
+
+/* The two founded companies carry more weight than the rest */
+@media screen and (min-width: 861px) {
+	#work .goals.featured li { grid-template-columns: 400px 1fr; gap: 2rem; padding: 1.5rem; }
+	#work .goals.featured li h4 { font-size: 1.6rem; }
+	#work .goals.featured li p:not(.project-tags):not(.project-dest) { font-size: 1rem; }
+}
+
+@media screen and (max-width: 736px) {
+	#header .proof { gap: 0.6rem; max-width: 344px; margin-top: 1.5rem; }
+	#header .proof-kind { letter-spacing: 0.08em; }
+	.scope-hint { letter-spacing: 0.08em; max-width: calc(100% - 9rem); line-height: 1.5; }
 }

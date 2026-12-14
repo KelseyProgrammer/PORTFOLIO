@@ -9,19 +9,19 @@
         <title>Christopher Ament — Full-Stack Engineer</title>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="description" content="Full-stack engineer and founder of Ament Audio and Ament Home & Tech. C++ audio plugins, booking platforms, and handcrafted client sites — currently accepting freelance work." />
+        <meta name="description" content="Full-stack engineer and founder of Ament Audio and Ament Home & Tech. C++ audio plugins, booking platforms, and handcrafted client sites — open to full-time roles and freelance work." />
         <meta name="theme-color" content="#131110" />
         <link rel="canonical" href="https://christopherament.netlify.app/" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://christopherament.netlify.app/" />
         <meta property="og:title" content="Christopher Ament — Full-Stack Engineer" />
-        <meta property="og:description" content="Founder of Ament Audio and Ament Home & Tech. C++ audio plugins, booking platforms, and handcrafted client sites — currently accepting freelance work." />
+        <meta property="og:description" content="Founder of Ament Audio and Ament Home & Tech. C++ audio plugins, booking platforms, and handcrafted client sites — open to full-time roles and freelance work." />
         <meta property="og:image" content="https://christopherament.netlify.app/images/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Christopher Ament — Full-Stack Engineer" />
-        <meta name="twitter:description" content="Founder of Ament Audio and Ament Home & Tech. C++ audio plugins, booking platforms, and handcrafted client sites — currently accepting freelance work." />
+        <meta name="twitter:description" content="Founder of Ament Audio and Ament Home & Tech. C++ audio plugins, booking platforms, and handcrafted client sites — open to full-time roles and freelance work." />
         <meta name="twitter:image" content="https://christopherament.netlify.app/images/og-image.jpg" />
         <link rel="icon" href="favicon.svg" type="image/svg+xml" />
         <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png" />
@@ -149,16 +149,6 @@
                 padding: 0.4rem !important;
             }
             
-            body.in-iframe nav ul {
-                display: flex !important;
-                flex-wrap: wrap !important;
-                justify-content: center !important;
-            }
-            
-            body.in-iframe nav ul li {
-                margin: 0.25rem !important;
-            }
-            
             body.in-iframe #main article .close {
                 display: none !important;
             }
@@ -192,7 +182,7 @@
                         <p class="hero-kicker">Welcome,</p>
                         <h1>I'm Chris Ament,</h1>
                         <p class="hero-lede">a full-stack engineer who ships products end-to-end, from C++ audio plugins to smart-home platforms.</p>
-                        <p>Founder of <a href="https://amentaudio.com">Ament Audio</a> and <a href="https://amenttech.com">Ament Home &amp; Tech</a>, open to full-time roles and freelance projects. Take a look around, <a href="resume.pdf">read my resume</a>, or get in touch.</p>
+                        <p>Founder of <a href="https://amentaudio.com">Ament Audio</a> and <a href="https://amenttech.com">Ament Home &amp; Tech</a>, open to full-time roles and freelance projects. Take a look around or <a href="#contact">get in touch</a>.</p>
                         <p>
                             <a href="https://www.linkedin.com/in/christopher-ament/" class="fa fa-linkedin fa-2x" aria-label="LinkedIn"></a>
                             <a href="https://x.com/krix_ament" class="fa fa-twitter fa-2x" aria-label="X (Twitter)"></a>
@@ -205,8 +195,14 @@
                         <li><a href="#intro">Who I am</a></li>
                         <li><a href="#work">What I've built</a></li>
                         <li><a href="#contact">How to reach me</a></li>
+                        <li><a href="resume.pdf">Resume (PDF)</a></li>
                     </ul>
                 </nav>
+                <ul class="proof" aria-label="Three kinds of work">
+                    <li><a href="#work" data-group="g-own"><img src="images/amentaudio-thumb.jpg" alt="" width="800" height="480"><span class="proof-kind">My own products</span><span class="proof-count">2 companies, founded and built</span></a></li>
+                    <li><a href="#work" data-group="g-client"><img src="images/kindred-thumb.jpg" alt="" width="800" height="480"><span class="proof-kind">Client work</span><span class="proof-count">4 sites and marketplaces</span></a></li>
+                    <li><a href="#work" data-group="g-team"><img src="images/pulse-thumb.jpg" alt="" width="800" height="480"><span class="proof-kind">Team and earlier projects</span><span class="proof-count">3 collaborative builds</span></a></li>
+                </ul>
             </header>
 
             <!-- Main -->
@@ -218,6 +214,8 @@
                     <div class="bio-scope">
                         <canvas id="bio-scope-canvas" aria-hidden="true"></canvas>
                         <span class="bio-scope-label">input: music &nbsp;&middot;&nbsp; output: software</span>
+                        <span class="scope-hint">Drag to shape the wave</span>
+                        <button type="button" class="scope-sound" aria-pressed="false">Sound off</button>
                     </div>
                     <p class="panel-shortcut"><a href="resume.pdf">View resume (PDF) <span aria-hidden="true">&rarr;</span></a></p>
                     <p>I'm Christopher Ament, a full-stack engineer in St. Augustine, Florida. I build things end to end: real-time audio plugins in C++, web platforms for the two businesses I run, and sites and marketplaces for clients.</p>
@@ -226,31 +224,33 @@
 
                     <p>That is why I care about the whole product and not only the part on screen: the DSP and the storefront, the booking flow and the install it books. Away from the keyboard I'm still a musician and audio engineer, and a husband and father.</p>
 
-                    <ul class="principles">
-                        <li><span>Build</span>Clean, maintainable code and purposeful applications built to last.</li>
-                        <li><span>Collaborate</span>The best solutions come from diverse perspectives and open dialogue.</li>
-                        <li><span>Learn</span>Always expanding the toolkit; the next challenge is the point.</li>
+                    <ul class="panel-actions">
+                        <li><a class="button primary" href="resume.pdf">View resume (PDF)</a></li>
+                        <li><a class="button" href="#work">See what I've built</a></li>
                     </ul>
-
-                    <a class="button" href="resume.pdf">View resume (PDF)</a>
                 </article>
 
                 <!-- Work Article -->
                 <article id="work">
                     <h2 class="major">What I've built</h2>
+                    <nav class="group-index" aria-label="Jump to a group of projects">
+                        <button type="button" data-group="g-own">My own products</button>
+                        <button type="button" data-group="g-client">Client work</button>
+                        <button type="button" data-group="g-team">Team and earlier projects</button>
+                    </nav>
                     <h3 class="project-group" id="g-own">My own products</h3>
-                    <ol class="goals" aria-labelledby="g-own">
+                    <ol class="goals featured" aria-labelledby="g-own">
                         <li><a href="https://amentaudio.com" tabindex="-1" aria-hidden="true">
                             <img alt="Ament Audio — VST plugin suite" src="images/amentaudio-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://amentaudio.com"><h4 class="project-title">Ament Audio</h4></a>
                             <p class="project-tags">C++ &middot; JUCE &middot; TypeScript &middot; Founder</p>
-                            <p>A commercial audio plugin company I founded and built end-to-end. Three VST plugins written from scratch in C++ with the JUCE framework: FREECODER (spectral processor), HALATION (eight-path pitch-shifted feedback engine), and LIMINAL (threshold-based ambient effect), all sold through a TypeScript storefront with free trials and bundle pricing. I own the entire product lifecycle: real-time DSP code, plugin UI, marketing site, payments, and support.</p>
+                            <p>A commercial audio plugin company I founded. I wrote three VST plugins from scratch in C++ with JUCE (FREECODER, HALATION, and LIMINAL) and built the TypeScript storefront that sells them, with free trials and bundle pricing.</p>
                             <p class="project-dest">Live site <span aria-hidden="true">&nearr;</span></p></div></li>
                         <li><a href="https://amenttech.com" tabindex="-1" aria-hidden="true">
                             <img alt="Ament Home and Tech Services — security and smart home installation" src="images/amenttech-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://amenttech.com"><h4 class="project-title">Ament Home &amp; Tech Services</h4></a>
                             <p class="project-tags">Business platform &middot; Booking &middot; Subscriptions &middot; Founder</p>
-                            <p>The customer platform for my licensed and insured smart-home, security, and network installation business serving Greater St. Augustine. I built the web application (service catalog, booking, and tiered care-plan subscriptions) and run the business behind it: CCTV/NVR systems, network security audits, Wi-Fi architecture, and smart-home integration across HomeKit, Google, and Alexa.</p>
+                            <p>The customer platform for my licensed smart-home, security, and network installation business in Greater St. Augustine. I built the service catalog, booking, and care-plan subscriptions, and I run the business behind it.</p>
                             <p class="project-dest">Live site <span aria-hidden="true">&nearr;</span></p></div></li>
                     </ol>
                     <h3 class="project-group" id="g-client">Client work</h3>
@@ -258,26 +258,26 @@
                         <li><a href="https://www.growkindred.com/" tabindex="-1" aria-hidden="true">
                             <img alt="Kindred — donor and aspiring-parent matching marketplace home page" src="images/kindred-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://www.growkindred.com/"><h4 class="project-title">Kindred</h4></a>
-                            <p class="project-tags">Client work &middot; Marketplace &middot; Bilingual</p>
-                            <p>A matching marketplace, built for a client, that introduces donors and aspiring parents. Both sides browse profiles, express interest, and match, in English or Spanish. The product is deliberately the introduction and nothing more: every medical step stays with independent, licensed clinics, and the site says so plainly.</p>
+                            <p class="project-tags">Client work &middot; Next.js &middot; PostgreSQL &middot; Bilingual</p>
+                            <p>A matching marketplace that introduces donors and aspiring parents, in English and Spanish. I built all of it for the client on Next.js and PostgreSQL: profiles, browsing, expressing interest, and matching, with every medical step left to independent, licensed clinics.</p>
                             <p class="project-dest">Live site <span aria-hidden="true">&nearr;</span></p></div></li>
                         <li><a href="https://deckbook-demo.vercel.app/" tabindex="-1" aria-hidden="true">
                             <img alt="Deckbook — crew board listing captains and mates with rates and availability" src="images/deckbook-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://deckbook-demo.vercel.app/"><h4 class="project-title">Deckbook</h4></a>
                             <p class="project-tags">Client work &middot; Marketplace &middot; Booking</p>
-                            <p>A crew-booking board built for a client in the South Florida fishery. Independent captains, mates, and deckhands list their own services and set their own day rates. You can filter the board by role, home port, and open dates, or narrow it to crew whose licenses have passed admin review. Each listing shows its next two weeks of availability at a glance.</p>
+                            <p>A crew-booking marketplace for the South Florida fishery, which I built end to end for the client. Captains, mates, and deckhands list their own services and day rates, and the board filters by role, home port, open dates, and verified licenses.</p>
                             <p class="project-dest">Live demo <span aria-hidden="true">&nearr;</span></p></div></li>
                         <li><a href="https://juanditobandito.com" tabindex="-1" aria-hidden="true">
                             <img alt="Juandito Bandito — postcard-style photography portfolio" src="images/juandito-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://juanditobandito.com"><h4 class="project-title">Juandito Bandito</h4></a>
                             <p class="project-tags">Client work &middot; Interactive UI &middot; Photography</p>
-                            <p>A postcard-styled portfolio and photo journal built for a Miami photographer. Polaroids you can drag and flip across "The Desk," a darkroom archive spanning 24 series and 169 frames, and a TV-themed "Movie Night" browsing mode, all designed to feel like mail from wherever the light is.</p>
+                            <p>A postcard-styled portfolio and photo journal I built for a Miami photographer: Polaroids you can drag and flip, a darkroom archive of 24 series and 169 frames, and a TV-themed browsing mode.</p>
                             <p class="project-dest">Live site <span aria-hidden="true">&nearr;</span></p></div></li>
                         <li><a href="https://spectralsalonagourahills.netlify.app/" tabindex="-1" aria-hidden="true">
                                     <img alt="Spectral Salon — dark green salon website with team and services" src="images/spectral-thumb.jpg" loading="lazy">
                                     </a><div class="project-body"><a href="https://spectralsalonagourahills.netlify.app/"><h4 class="project-title">Spectral Salon</h4></a>
                             <p class="project-tags">Client work &middot; Responsive &middot; Booking</p>
-                            <p>A modern, elegant website for a premium beauty salon in Agoura Hills: service showcases, appointment booking, and a gallery that reflects the salon's luxury positioning.</p>
+                            <p>A website I built for a premium salon in Agoura Hills, with service showcases, appointment booking, and a gallery.</p>
                             <p class="project-dest">Live site <span aria-hidden="true">&nearr;</span></p></div></li>
                     </ol>
                     <h3 class="project-group" id="g-team">Team and earlier projects</h3>
@@ -286,19 +286,19 @@
                             <video src="images/venu2.mp4" autoplay loop muted playsinline aria-label="Venu event discovery app demo"></video>
                             </a><div class="project-body"><a href="https://github.com/KelseyProgrammer/Venu"><h4 class="project-title">Venu</h4></a>
                             <p class="project-tags">React &middot; TypeScript &middot; Stripe &middot; Firebase</p>
-                            <p>A real-time, location-based event discovery platform. I built the QR ticketing flow, where Stripe handles payment and each ticket becomes a scannable code organizers validate at the door. I also wired up Firebase Cloud Messaging so events can send targeted reminders straight to attendees.</p>
+                            <p>A real-time, location-based event discovery platform. I built the QR ticketing flow on Stripe and the Firebase push reminders that reach attendees.</p>
                             <p class="project-dest">GitHub repo <span aria-hidden="true">&nearr;</span></p></div></li>
                         <li><a href="https://pulsehealthapp.netlify.app/" tabindex="-1" aria-hidden="true">
                             <img alt="Pulse Health patient portal — provider search and doctor listings" src="images/pulse-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://pulsehealthapp.netlify.app/"><h4 class="project-title">Pulse Health App</h4></a>
                             <p class="project-tags">React &middot; TypeScript &middot; Accessibility</p>
-                            <p>A patient portal built with React and TypeScript on a five-developer team guided by industry mentors. My pieces were the core UI components (search, modals, and the theme system), built accessibility-first so the portal holds up for patients using screen readers and other assistive tech.</p>
+                            <p>A patient portal built on a five-developer team. I built the search, modals, and theme system, accessibility-first for people using screen readers.</p>
                             <p class="project-dest">Live demo <span aria-hidden="true">&nearr;</span></p></div></li>
                         <li><a href="https://project-manager-a0mx.onrender.com/" tabindex="-1" aria-hidden="true">
                                 <video src="images/devsync.mp4" autoplay loop muted playsinline aria-label="DevSync project management app demo"></video>
                                 </a><div class="project-body"><a href="https://project-manager-a0mx.onrender.com/"><h4 class="project-title">DevSync</h4></a>
                             <p class="project-tags">Node &middot; Socket.IO &middot; Google OAuth</p>
-                            <p>A real-time project management platform serving over 100 users, built collaboratively with 100Devs. Socket.IO keeps task updates instant, Google OAuth handles authentication, and in-app chat keeps distributed teams connected.</p>
+                            <p>A real-time project management tool serving over 100 users, built with 100Devs: Socket.IO task updates, Google OAuth, and in-app chat.</p>
                             <p class="project-dest">Live demo <span aria-hidden="true">&nearr;</span></p></div></li>
                     </ol>
                     <!-- Client testimonials — uncomment once real quotes arrive (verbatim, with permission):
@@ -307,7 +307,11 @@
                         <li><blockquote>"QUOTE"</blockquote><cite>&mdash; Spectral Salon, Agoura Hills</cite></li>
                     </ul>
                     -->
-                    <p class="project-cta">Want something like this for your own business or idea? <a href="#contact">Let's talk &rarr;</a></p>
+                    <p class="project-cta">Want something like this for your own business or idea?</p>
+                    <ul class="panel-actions">
+                        <li><a class="button primary" href="#contact">Start a conversation</a></li>
+                        <li><a class="button" href="resume.pdf">View resume (PDF)</a></li>
+                    </ul>
                 </article>
 
                 <!-- Contact Article -->
@@ -336,6 +340,7 @@
                         <p class="form-status" role="status" aria-live="polite"></p>
                         <p class="form-note">Sends from this page. I'll reply to the email address you enter.</p>
                     </form>
+                    <p class="panel-shortcut"><a href="resume.pdf">View resume (PDF) <span aria-hidden="true">&rarr;</span></a></p>
                     <ul class="icons">
                         <li><a href="https://www.linkedin.com/in/christopher-ament/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
                         <li><a href="https://x.com/krix_ament" class="icon brands fa-twitter"><span class="label">X (Twitter)</span></a></li>
@@ -346,9 +351,7 @@
 
             <!-- Footer -->
             <footer id="footer">
-                <section>
-    
-                </section>
+                <p>Christopher Ament &middot; St. Augustine, Florida</p>
             </footer>
 
             <!-- Scripts -->
@@ -358,14 +361,8 @@
             <script src="assets/js/util.js"></script>
 		<script src="assets/js/main.js"></script>
 		<script>
-			// Optimize mobile performance for What I Do section
+			// Play project videos only while they are in the viewport; hold still under reduced motion
 			document.addEventListener('DOMContentLoaded', function() {
-				// Detect mobile devices
-				const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
-				
-				const workSection = document.getElementById('work');
-
-				// Play project videos only while they are in the viewport
 				const projectVideos = document.querySelectorAll('.goals video');
 				const calmVideos = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 				if (calmVideos) projectVideos.forEach(video => { video.removeAttribute('autoplay'); video.pause(); });
@@ -379,46 +376,31 @@
 					});
 				}, { threshold: 0.25 });
 				projectVideos.forEach(video => videoObserver.observe(video));
-				
-				// Optimize work section for mobile
-				if (workSection) {
-					workSection.style.position = 'relative';
-					workSection.style.zIndex = '10';
-					workSection.style.transform = 'translateZ(0)';
-					workSection.style.willChange = isMobile ? 'auto' : 'transform';
-					workSection.style.backgroundAttachment = 'scroll';
-					workSection.style.backgroundPosition = 'scroll';
-					
-					// Disable all parallax effects for mobile
-					if (isMobile) {
-						workSection.style.backgroundAttachment = 'scroll !important';
-						workSection.style.backgroundPosition = 'scroll !important';
-						
-						const bgElements = workSection.querySelectorAll('.bg');
-						bgElements.forEach(bg => {
-							bg.style.backgroundAttachment = 'scroll';
-							bg.style.transform = 'none';
-							bg.style.willChange = 'auto';
-						});
-					}
-				}
+
+				// Landing proof row: open the work view at the chosen group
+				document.querySelectorAll('.proof a').forEach(function(link) {
+					link.addEventListener('click', function() {
+						setTimeout(function() {
+							const label = document.getElementById(link.dataset.group);
+							if (!label || !document.getElementById('work').classList.contains('active')) return;
+							label.setAttribute('tabindex', '-1');
+							label.scrollIntoView({ block: 'start' });
+							label.focus({ preventScroll: true });
+						}, 800);
+					});
+				});
+
+				// Jump row: scroll to a project group and move focus to its label
+				document.querySelectorAll('.group-index button').forEach(function(button) {
+					button.addEventListener('click', function() {
+						const label = document.getElementById(button.dataset.group);
+						if (!label) return;
+						label.setAttribute('tabindex', '-1');
+						label.scrollIntoView({ behavior: calmVideos ? 'auto' : 'smooth', block: 'start' });
+						label.focus({ preventScroll: true });
+					});
+				});
 			});
-			
-			// Throttled scroll handler for mobile optimization
-			let scrollTimeout;
-			window.addEventListener('scroll', function() {
-				if (scrollTimeout) {
-					clearTimeout(scrollTimeout);
-				}
-				
-				scrollTimeout = setTimeout(function() {
-					const workSection = document.getElementById('work');
-					if (workSection) {
-						workSection.style.position = 'relative';
-						workSection.style.transform = 'translateZ(0)';
-					}
-				}, 16); // ~60fps throttling
-			}, { passive: true });
 		</script>
             <script>
                 // Contact form: send in place, report the outcome in words, never lose the typed message
@@ -433,7 +415,14 @@
                         button.disabled = true;
                         button.value = 'Sending\u2026';
                         status.textContent = '';
-                        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+                        var options = { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } };
+                        var timer = null;
+                        if (window.AbortController) {
+                            var controller = new AbortController();
+                            options.signal = controller.signal;
+                            timer = setTimeout(function() { controller.abort(); }, 15000);
+                        }
+                        fetch(form.action, options)
                             .then(function(res) {
                                 if (!res.ok) throw new Error('HTTP ' + res.status);
                                 var email = form.elements.email.value;
@@ -450,6 +439,7 @@
                                 status.appendChild(document.createTextNode('.'));
                             })
                             .then(function() {
+                                if (timer) clearTimeout(timer);
                                 button.disabled = false;
                                 button.value = label;
                             });
@@ -662,17 +652,85 @@
                     resize();
                     window.addEventListener('resize', resize);
 
-                    box.addEventListener('pointermove', function(e) {
+                    // Pointer position sets pitch (left low, right high) and gain (up loud, down quiet).
+                    // With sound switched on, pressing and dragging plays the same wave as a tone.
+                    var soundBtn = box.querySelector('.scope-sound');
+                    var hint = box.querySelector('.scope-hint');
+                    var audio = null, osc = null, gainNode = null;
+                    var soundOn = false, playing = false;
+
+                    function setFromPointer(e) {
                         var r = box.getBoundingClientRect();
+                        var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+                        var py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
                         hover = true;
-                        targetFreq = 1 + ((e.clientX - r.left) / r.width) * 7;      // pitch: left low, right high
-                        targetAmp = 0.15 + (1 - (e.clientY - r.top) / r.height) * 0.75; // gain: up loud, down quiet
+                        targetFreq = 1 + px * 7;
+                        targetAmp = 0.15 + (1 - py) * 0.75;
+                        if (playing) {
+                            osc.frequency.setTargetAtTime(110 * Math.pow(2, px * 3), audio.currentTime, 0.03); // A2 to A5
+                            gainNode.gain.setTargetAtTime(0.02 + (1 - py) * 0.10, audio.currentTime, 0.03);
+                        }
+                        if (reduceMotion) { resize(); draw(); }
+                    }
+
+                    function startTone() {
+                        if (!soundOn || !audio || playing) return;
+                        if (audio.state === 'suspended') audio.resume();
+                        playing = true;
+                    }
+
+                    function stopTone() {
+                        if (!playing) return;
+                        playing = false;
+                        gainNode.gain.setTargetAtTime(0, audio.currentTime, 0.05);
+                    }
+
+                    box.addEventListener('pointermove', setFromPointer);
+                    box.addEventListener('pointerdown', function(e) {
+                        if (e.target.closest && e.target.closest('.scope-sound')) return;
+                        startTone();
+                        setFromPointer(e);
+                    });
+                    ['pointerup', 'pointercancel'].forEach(function(type) {
+                        box.addEventListener(type, stopTone);
                     });
                     box.addEventListener('pointerleave', function() {
+                        stopTone();
                         hover = false;
                         targetAmp = 0.3;
                         targetFreq = 2.2;
                     });
+                    document.addEventListener('visibilitychange', function() { if (document.hidden) stopTone(); });
+                    window.addEventListener('hashchange', stopTone);
+
+                    if (soundBtn) {
+                        var AudioCtor = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtor) {
+                            soundBtn.hidden = true;
+                        } else {
+                            soundBtn.addEventListener('click', function() {
+                                soundOn = !soundOn;
+                                if (soundOn && !audio) {
+                                    audio = new AudioCtor();
+                                    osc = audio.createOscillator();
+                                    osc.type = 'triangle';
+                                    var filter = audio.createBiquadFilter();
+                                    filter.type = 'lowpass';
+                                    filter.frequency.value = 1800;
+                                    gainNode = audio.createGain();
+                                    gainNode.gain.value = 0;
+                                    osc.connect(filter);
+                                    filter.connect(gainNode);
+                                    gainNode.connect(audio.destination);
+                                    osc.start();
+                                }
+                                if (!soundOn) stopTone();
+                                soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+                                soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
+                                if (hint) hint.textContent = soundOn ? 'Press and drag to play' : 'Drag to shape the wave';
+                            });
+                        }
+                    }
 
                     function draw() {
                         ctx.clearRect(0, 0, W, H);
@@ -732,7 +790,6 @@
                     if (reduceMotion) {
                         resize();
                         draw();
-                        box.addEventListener('pointermove', function() { resize(); draw(); });
                     } else {
                         new IntersectionObserver(function(entries) {
                             running = entries[0].isIntersecting;

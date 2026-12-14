@@ -69,10 +69,10 @@ components:
   button-ghost-hover:
     textColor: "{colors.signal-gold}"
   nav-item:
-    textColor: "{colors.muted}"
+    textColor: "{colors.paper}"
     typography: "{typography.label}"
     height: "2.75rem"
-    padding: "0 1.25rem"
+    padding: "0 1.1rem"
   nav-item-hover:
     textColor: "{colors.signal-gold}"
   panel:
@@ -127,8 +127,8 @@ A warm monochrome of charcoal and paper tones, with a single gold.
 - **Scope Black** (`scope-black`): the oscilloscope screen only, darker than the ground so the trace glows.
 - **Surface** (`surface`): the article panels.
 - **Surface, raised** (`surface-raised`): project cards sitting inside a panel.
-- **Paper** (`paper`): headings, links, and field text.
-- **Muted** (`muted`): body copy, nav labels at rest, form labels, and icons at rest.
+- **Paper** (`paper`): headings, links, field text, and nav labels at rest.
+- **Muted** (`muted`): body copy, form labels, and icons at rest.
 - **Hairline** (`hairline`): default borders and dividers.
 - **Hairline, strong** (`hairline-strong`): borders on controls (ghost buttons, the logo ring, Close, social icon rings).
 - **Hairline, field** (`hairline-field`): the edge of form fields, strong enough to reach 3:1 against the panel.
@@ -168,9 +168,10 @@ The landing screen is a single centred column: logo, a text block framed by a ha
 - **Panel padding:** 2.75rem, reduced to 1.75rem by 1.25rem at 736px and below.
 - **Project cards:** a two-column grid, 300px thumbnail beside the text, 1.75rem gap. At 860px and below the card stacks to one column with a 1rem gap.
 - **Rhythm:** 1.75rem between groups inside a panel, 1.25rem between project cards, 3.5rem between panels.
-- **Nav:** a single bordered row on desktop; at 736px and below it becomes a stacked column, max 300px wide.
+- **Nav:** a single bordered row of four on desktop; at 736px and below it becomes a two-by-two grid.
 - **Root size:** the template scales the root font size by breakpoint, so rem values shrink on small screens. This is why pixel floors exist on labels.
 - **Touch targets:** nav rows, buttons, Close, and icon links are at least 44px, set in pixels because the root size shrinks on phones.
+- **Jump row:** the work view opens with three ghost buttons that scroll to its groups.
 - **Work view:** projects sit in three labelled groups (own products, client work, team and earlier projects), each a mono uppercase label in Paper above its cards. Numbering runs across the groups.
 - **Close:** every panel has a Close at the top right and another at the bottom.
 
@@ -195,7 +196,8 @@ The components should feel like a quiet instrument panel.
 
 ### Buttons
 - **Shape:** nearly square (2px radius), mono uppercase label tracked at 0.22em, padding 0.85rem by 1.5rem.
-- **Primary:** Signal Gold fill with Darkroom text. One per view: "View resume (PDF)" in Who I am, "Send message" in How to reach me.
+- **Primary:** Signal Gold fill with Darkroom text. One per view: "View resume (PDF)" in Who I am, "Start a conversation" in What I've built, "Send message" in How to reach me.
+- **Closing row:** each view ends with its ways forward, the primary first and a ghost beside it, above Close. Full width and stacked at 736px and below.
 - **Ghost:** transparent with a strong hairline border and Paper text. Close uses this form with Muted text and a 2.75rem minimum height.
 - **Hover / Focus:** primary brightens to the bright gold. Ghost turns its border and text gold over a 6% gold wash. Transitions are 0.2s ease on colour, border, and background. Keyboard focus draws a 2px Signal Gold outline offset by 3px.
 
@@ -211,15 +213,12 @@ The components should feel like a quiet instrument panel.
 - **Focus:** border and a 1px outline turn Signal Gold. The caret is gold.
 
 ### Navigation
-- **Style:** a bordered row of equal cells divided by hairlines, mono uppercase at 0.25em tracking, Muted text, 2.75rem tall.
+- **Style:** a row of four cells in a strong-hairline frame, divided by hairlines, mono uppercase at 0.2em tracking, Paper text, 2.75rem tall. The fourth cell opens the resume.
 - **Hover:** gold text over a 7% gold wash, with a 2px gold line along the bottom edge.
 - **Labels:** each nav label uses the same words as the heading it opens.
 
 ### Links
 - Paper text with a 1px gold-soft underline; text and underline turn gold on hover.
-
-### Principles list
-- Rows divided by hairlines; a gold mono label in a fixed 7.5rem column beside a sentence in Muted. Stacks at 540px and below.
 
 ### Signal canvases (signature)
 - **Hero signal:** four thin gold waveforms at low opacity, drifting dust in three depth bands, and gold flakes that trail and burst from the pointer. Paused when off screen.

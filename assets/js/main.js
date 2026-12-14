@@ -305,6 +305,7 @@
 
 		// Focus follows the view: heading on open, originating nav link on close.
 			var lastArticleId = null,
+				baseTitle = document.title,
 				baseShow = $main._show,
 				baseHide = $main._hide;
 
@@ -316,6 +317,7 @@
 					return;
 
 				lastArticleId = id;
+				document.title = $main_articles.filter('#' + id).children('h2.major').text() + ' \u2014 Christopher Ament';
 
 				setTimeout(function() {
 					var heading = $main_articles.filter('#' + id).children('h2.major')[0];
@@ -336,6 +338,8 @@
 
 				if (!wasVisible || !id)
 					return;
+
+				document.title = baseTitle;
 
 				setTimeout(function() {
 					if ($body.hasClass('is-article-visible'))
@@ -387,6 +391,10 @@
 				switch (event.keyCode) {
 
 					case 27:
+
+						// Typing in a field? Leave the view open.
+							if ($(event.target).is('input, textarea'))
+								break;
 
 						// Article visible? Hide.
 							if ($body.hasClass('is-article-visible'))
