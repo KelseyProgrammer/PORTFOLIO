@@ -49,7 +49,7 @@ ol, ul {
 	list-style: none;
 	width: 100%;
 }
-#goals{
+#work .goals{
 	text-align: left;
 	list-style: none;
 	width: 70%;
@@ -61,7 +61,7 @@ ol, ul {
 }
 
 /* Speed up GIF animations */
-#goals img {
+#work .goals img {
 	animation-duration: 0.21s; /* 30% faster than 0.3s */
 	animation-iteration-count: infinite;
 	animation-timing-function: linear;
@@ -1362,6 +1362,7 @@ input, select, textarea {
 	--text: #ede6d8;
 	--muted: #a99e8a;
 	--gold: #d9a441;
+	--line-field: rgba(233, 218, 189, 0.42); /* 3:1 against --surface: form-field edges */
 	--gold-soft: rgba(217, 164, 65, 0.35);
 	--sans: 'Satoshi', 'Helvetica Neue', sans-serif;
 	--mono: 'Geist Mono', 'SF Mono', Menlo, monospace;
@@ -1545,6 +1546,9 @@ input[type="submit"]:focus-visible {
 
 #header .content .inner p {
 	font-size: 0.95rem;
+	max-width: 34rem; /* same measure as the lede, so a longer line cannot widen the block */
+	margin-left: auto;
+	margin-right: auto;
 	color: var(--muted);
 	text-transform: none;
 	letter-spacing: 0;
@@ -1627,6 +1631,7 @@ input[type="submit"]:focus-visible {
 	#header .content .inner h1,
 	#header .content .inner p,
 	#header nav { animation: none; }
+	#header .logo:hover { transform: none; }
 }
 
 /* ---- Main + articles -------------------------------------------- */
@@ -1657,6 +1662,7 @@ input[type="submit"]:focus-visible {
 
 #main article#work {
 	max-width: none;
+	counter-reset: project; /* numbering runs across the three groups */
 }
 
 #main article h2.major {
@@ -1778,7 +1784,7 @@ input[type="submit"]:focus-visible {
 	width: -moz-max-content;
 	width: max-content;
 	margin: 2.5rem auto 0;
-	min-height: 2.75rem; /* 44px touch target */
+	min-height: 44px;
 	padding: 0.75rem 2.2rem;
 	border: 1px solid var(--line-strong);
 	border-radius: 2px;
@@ -1814,15 +1820,14 @@ input[type="submit"]:focus-visible {
 
 /* ---- Project cards ---------------------------------------------- */
 
-#goals {
+#work .goals {
 	list-style: none;
 	width: 100%;
 	padding: 0;
 	margin: 0;
-	counter-reset: project;
 }
 
-#goals li {
+#work .goals li {
 	display: grid;
 	grid-template-columns: 300px 1fr;
 	gap: 1.75rem;
@@ -1835,35 +1840,35 @@ input[type="submit"]:focus-visible {
 	transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-#goals li { position: relative; }
+#work .goals li { position: relative; }
 
-#goals .project-body > a::after {
+#work .goals .project-body > a::after {
 	content: '';
 	position: absolute;
 	inset: 0;
 	border-radius: 4px;
 }
 
-#goals .project-body > a:focus-visible { outline: none; }
+#work .goals .project-body > a:focus-visible { outline: none; }
 
-#goals li:has(a:focus-visible) {
+#work .goals li:has(a:focus-visible) {
 	outline: 2px solid var(--gold);
 	outline-offset: 3px;
 }
 
-#goals li:hover {
+#work .goals li:hover {
 	background: var(--surface-2);
 	border-color: var(--gold-soft);
 	transform: translateY(-3px);
 	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(217, 164, 65, 0.07);
 }
 
-#goals li:hover h3 { color: var(--gold); }
-#goals li:hover h3::before { color: #f0c368; }
-#goals li:hover > a:first-child { border-color: var(--gold-soft); }
-#goals li:hover .project-tags { color: #e5b355; }
+#work .goals li:hover h4 { color: var(--gold); }
+#work .goals li:hover h4::before { color: #f0c368; }
+#work .goals li:hover > a:first-child { border-color: var(--gold-soft); }
+#work .goals li:hover .project-tags { color: #e5b355; }
 
-#goals li > a:first-child {
+#work .goals li > a:first-child {
 	border-bottom: none;
 	display: block;
 	border-radius: 3px;
@@ -1872,8 +1877,8 @@ input[type="submit"]:focus-visible {
 	border: 1px solid var(--line);
 }
 
-#goals li img,
-#goals li video {
+#work .goals li img,
+#work .goals li video {
 	width: 100%;
 	height: auto;
 	aspect-ratio: 8 / 5;
@@ -1885,7 +1890,7 @@ input[type="submit"]:focus-visible {
 	max-height: none;
 }
 
-#goals li h3 {
+#work .goals li h4 {
 	counter-increment: project;
 	font-size: 1.3rem;
 	font-weight: 700;
@@ -1896,7 +1901,7 @@ input[type="submit"]:focus-visible {
 	display: inline-block;
 }
 
-#goals li h3::before {
+#work .goals li h4::before {
 	content: counter(project, decimal-leading-zero) '  ';
 	font-family: var(--mono);
 	font-size: max(11px, 0.7rem);
@@ -1907,11 +1912,11 @@ input[type="submit"]:focus-visible {
 	margin-right: 0.4rem;
 }
 
-#goals li a { border-bottom: none; }
-#goals .project-body > a:hover h3 { color: var(--gold); }
-#goals li h3 { transition: color 0.2s ease; }
+#work .goals li a { border-bottom: none; }
+#work .goals .project-body > a:hover h4 { color: var(--gold); }
+#work .goals li h4 { transition: color 0.2s ease; }
 
-#goals .project-tags {
+#work .goals .project-tags {
 	font-family: var(--mono);
 	font-size: max(11px, 0.68rem);
 	letter-spacing: 0.18em;
@@ -1920,7 +1925,7 @@ input[type="submit"]:focus-visible {
 	margin: 0 0 0.75rem;
 }
 
-#goals li p {
+#work .goals li p {
 	font-size: 0.94rem;
 	line-height: 1.7;
 	color: var(--muted);
@@ -1928,7 +1933,7 @@ input[type="submit"]:focus-visible {
 }
 
 @media screen and (max-width: 860px) {
-	#goals li {
+	#work .goals li {
 		grid-template-columns: 1fr;
 		gap: 1rem;
 	}
@@ -1958,9 +1963,12 @@ input[type="button"],
 	text-indent: 0.22em; /* recenter: letter-spacing trails the last glyph */
 	text-transform: uppercase;
 	padding: 0.85rem 1.5rem;
+	min-height: 44px;
 	cursor: pointer;
 	transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
+
+input[type="submit"]:disabled { opacity: 0.6; cursor: default; }
 
 button:hover,
 input[type="submit"]:hover,
@@ -2002,7 +2010,8 @@ input[type="text"],
 input[type="email"],
 textarea {
 	background: var(--bg);
-	border: 1px solid var(--line);
+	border: 1px solid var(--line-field);
+	font-size: max(16px, 1rem);
 	border-radius: 2px;
 	color: var(--text);
 	width: 100%;
@@ -2034,6 +2043,8 @@ label {
 	#header .content .inner h1 { font-size: 2.3rem; }
 	#header .content .inner .hero-lede { font-size: 1.02rem; }
 
+	#header nav { width: 100%; max-width: 312px; }
+
 	#header nav ul {
 		flex-direction: column;
 		width: 100%;
@@ -2060,7 +2071,7 @@ label {
 
 	#main { padding: 1.5rem 1rem 3rem; }
 	#main article { padding: 1.75rem 1.25rem; }
-	#goals li { padding: 1rem; }
+	#work .goals li { padding: 1rem; }
 }
 
 /* ---- Contact icons + footer ------------------------------------- */
@@ -2069,9 +2080,9 @@ ul.icons li a {
 	border-bottom: none;
 	color: var(--muted);
 	box-shadow: inset 0 0 0 1px var(--line-strong);
-	width: 2.75rem;
-	height: 2.75rem;
-	line-height: 2.75rem;
+	width: 44px;
+	height: 44px;
+	line-height: 44px;
 	transition: color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 ul.icons li a:hover,
@@ -2107,3 +2118,59 @@ ul.icons li a:focus-visible { border-radius: 100%; }
 	margin-left: 0.35rem;
 }
 .project-cta a:hover { color: #e5b355; }
+
+/* ---- Critique fixes: structure, routes, states -------------------- */
+
+/* Focus lands on the panel heading when a view opens; no ring on a non-control */
+#main article h2.major:focus { outline: none; }
+
+/* Second Close at the top of each panel, so long views have a near exit */
+#main article .close.close-top {
+	position: absolute;
+	top: 1.5rem;
+	right: 1.5rem;
+	margin: 0;
+	padding: 0 1.1rem;
+}
+
+/* Resume shortcut ahead of the bio prose */
+.panel-shortcut { margin: -0.5rem 0 1.5rem; }
+.panel-shortcut a,
+#work .goals .project-dest {
+	font-family: var(--mono);
+	font-size: max(11px, 0.7rem);
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+.panel-shortcut a { color: var(--gold); border-bottom: none; padding: 0.9rem 0; display: inline-block; }
+.panel-shortcut a:hover { color: #e5b355; }
+
+/* Project groups: the three kinds of work are the layout */
+#main article .project-group {
+	font-family: var(--mono);
+	font-size: max(12px, 0.78rem);
+	font-weight: 400;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--text);
+	margin: 2.5rem 0 1rem;
+}
+#main article h2.major + .close-top + .project-group { margin-top: 0; }
+
+/* Where the card leads */
+#work .goals .project-dest {
+	margin: 0.9rem 0 0;
+	color: var(--text);
+	transition: color 0.2s ease;
+}
+#work .goals li:hover .project-dest { color: var(--gold); }
+
+/* Contact: outcome in words, and what happens next */
+.form-status { margin: 0 0 0.5rem; color: var(--text); font-size: 1rem; min-height: 1.75em; }
+.form-status:empty { display: none; }
+#main article .form-note { margin: 0 0 1.75rem; font-size: 0.9rem; }
+
+@media screen and (max-width: 736px) {
+	#main article .close.close-top { top: 1rem; right: 0.75rem; }
+	#main article h2.major { max-width: calc(100% - 6rem); }
+}

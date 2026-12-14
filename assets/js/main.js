@@ -303,6 +303,50 @@
 
 			};
 
+		// Focus follows the view: heading on open, originating nav link on close.
+			var lastArticleId = null,
+				baseShow = $main._show,
+				baseHide = $main._hide;
+
+			$main._show = function(id, initial) {
+
+				baseShow(id, initial);
+
+				if ($main_articles.filter('#' + id).length == 0)
+					return;
+
+				lastArticleId = id;
+
+				setTimeout(function() {
+					var heading = $main_articles.filter('#' + id).children('h2.major')[0];
+					if (heading) {
+						heading.setAttribute('tabindex', '-1');
+						heading.focus({ preventScroll: true });
+					}
+				}, (initial === true ? 150 : delay + 100));
+
+			};
+
+			$main._hide = function(addState) {
+
+				var wasVisible = $body.hasClass('is-article-visible'),
+					id = lastArticleId;
+
+				baseHide(addState);
+
+				if (!wasVisible || !id)
+					return;
+
+				setTimeout(function() {
+					if ($body.hasClass('is-article-visible'))
+						return;
+					var link = $nav.find('a[href="#' + id + '"]')[0];
+					if (link)
+						link.focus({ preventScroll: true });
+				}, delay + 150);
+
+			};
+
 		// Articles.
 			$main_articles.each(function() {
 
@@ -311,6 +355,13 @@
 				// Close.
 					$('<button type="button" class="close">Close</button>')
 						.appendTo($this)
+						.on('click', function() {
+							location.hash = '';
+						});
+
+				// Second Close at the top, so long views have a near exit.
+					$('<button type="button" class="close close-top">Close</button>')
+						.insertAfter($this.children('h2.major').first())
 						.on('click', function() {
 							location.hash = '';
 						});

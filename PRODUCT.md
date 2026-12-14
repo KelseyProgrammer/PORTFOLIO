@@ -41,8 +41,8 @@ Range, shipped end-to-end: the same engineer writes real-time C++ audio plugins,
 - Design, copy, layout, and UX decisions follow `DESIGN-PRINCIPLES.md` (Perception-First Design and Design with Intent); every decision needs a stated reason.
 - Project thumbnails are real screenshots of the live sites, never designed placeholder graphics.
 - `images/og-image.jpg` is a screenshot of the hero and must be regenerated when the hero changes.
-- **Open:** the role and stack behind Kindred and Deckbook are not yet stated on the site. RESUME.md mentions "Crewmarket, a marketplace connecting sportfishing crews with charter work" as freelance client work; whether that is Deckbook is unconfirmed.
-- **Open:** the contact form has no on-site success or error state; submission leaves the site for Getform's page.
+- Kindred and Deckbook are client work (confirmed 2026-12-14). **Open:** which parts he built and the stack are not yet stated on the site. RESUME.md mentions "Crewmarket, a marketplace connecting sportfishing crews with charter work"; whether that is Deckbook is unconfirmed.
+- The contact form submits in place to Getform and reports success or failure on the page. **Open:** a real submission has not been tested end to end since this change.
 
 ## Brand Commitments
 

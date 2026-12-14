@@ -13,6 +13,7 @@ colors:
   muted: "#a99e8a"
   hairline: "rgba(233, 218, 189, 0.14)"
   hairline-strong: "rgba(233, 218, 189, 0.3)"
+  hairline-field: "rgba(233, 218, 189, 0.42)"
 typography:
   display:
     fontFamily: "Satoshi, 'Helvetica Neue', sans-serif"
@@ -130,6 +131,7 @@ A warm monochrome of charcoal and paper tones, with a single gold.
 - **Muted** (`muted`): body copy, nav labels at rest, form labels, and icons at rest.
 - **Hairline** (`hairline`): default borders and dividers.
 - **Hairline, strong** (`hairline-strong`): borders on controls (ghost buttons, the logo ring, Close, social icon rings).
+- **Hairline, field** (`hairline-field`): the edge of form fields, strong enough to reach 3:1 against the panel.
 
 ### Named Rules
 **The One Light Rule.** Signal Gold is the only hue on the page. No second accent, no status colours, no tinted sections.
@@ -168,7 +170,9 @@ The landing screen is a single centred column: logo, a text block framed by a ha
 - **Rhythm:** 1.75rem between groups inside a panel, 1.25rem between project cards, 3.5rem between panels.
 - **Nav:** a single bordered row on desktop; at 736px and below it becomes a stacked column, max 300px wide.
 - **Root size:** the template scales the root font size by breakpoint, so rem values shrink on small screens. This is why pixel floors exist on labels.
-- **Touch targets:** nav rows, Close, and the contact icon rings are 2.75rem (44px).
+- **Touch targets:** nav rows, buttons, Close, and icon links are at least 44px, set in pixels because the root size shrinks on phones.
+- **Work view:** projects sit in three labelled groups (own products, client work, team and earlier projects), each a mono uppercase label in Paper above its cards. Numbering runs across the groups.
+- **Close:** every panel has a Close at the top right and another at the bottom.
 
 ## Elevation & Depth
 
@@ -199,9 +203,11 @@ The components should feel like a quiet instrument panel.
 - **Article panel:** Surface fill, 1px hairline, 4px radius, 2.75rem padding.
 - **Project card:** Surface raised fill, 1px hairline, 4px radius, 1.25rem padding. The whole card is one link. On hover it rises 3px, takes the card lift shadow, and its title turns gold. Each title carries a two-digit mono counter in gold.
 - **Thumbnails:** 8:5, cropped from the top, framed by a hairline. Always a real screenshot or screen recording of the live project.
+- **Destination:** each card ends with a mono label in Paper naming where it leads (Live site, Live demo, GitHub repo); it turns gold with the card on hover.
 
 ### Inputs / Fields
-- **Style:** Darkroom fill, 1px hairline, 2px radius, 0.75rem padding, Paper text, with a mono uppercase label above.
+- **Style:** Darkroom fill, 1px field hairline, 2px radius, 0.75rem padding, Paper text at 16px minimum, with a mono uppercase label above.
+- **Status:** the contact form reports its outcome in a sentence of Paper text under the button. No status colours.
 - **Focus:** border and a 1px outline turn Signal Gold. The caret is gold.
 
 ### Navigation
