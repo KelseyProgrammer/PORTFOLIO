@@ -185,13 +185,13 @@
             <header id="header">
                 <canvas id="hero-signal" aria-hidden="true"></canvas>
                 <div class="logo">
-                    <span><img src="images/sun-solid.svg" alt="sun image"> </span>
+                    <span><img src="images/sun-solid.svg" alt=""></span>
                 </div>
                 <div class="content">
                     <div class="inner">
-                        <h1>Welcome,</h1>
-                        <h2>I'm Chris Ament,</h2>
-                        <h3>a full-stack engineer who ships products end-to-end, from C++ audio plugins to smart-home platforms.</h3>
+                        <p class="hero-kicker">Welcome,</p>
+                        <h1>I'm Chris Ament,</h1>
+                        <p class="hero-lede">a full-stack engineer who ships products end-to-end, from C++ audio plugins to smart-home platforms.</p>
                         <p>Founder of <a href="https://amentaudio.com">Ament Audio</a> and <a href="https://amenttech.com">Ament Home &amp; Tech</a>. Take a look around and get in touch.</p>
                         <p>
                             <a href="https://www.linkedin.com/in/christopher-ament/" class="fa fa-linkedin fa-2x" aria-label="LinkedIn"></a>
@@ -203,8 +203,8 @@
                 <nav>
                     <ul>
                         <li><a href="#intro">Who I am</a></li>
-                        <li><a href="#work">What I do</a></li>
-                        <li><a href="#contact">How to Reach Me</a></li>
+                        <li><a href="#work">What I've built</a></li>
+                        <li><a href="#contact">How to reach me</a></li>
                     </ul>
                 </nav>
             </header>
@@ -233,48 +233,58 @@
                         <li><span>Learn</span>Always expanding the toolkit; the next challenge is the point.</li>
                     </ul>
 
-                    <a class="button" href="resume.pdf">Resume</a>
+                    <a class="button" href="resume.pdf">View resume (PDF)</a>
                 </article>
 
                 <!-- Work Article -->
                 <article id="work">
-                    <h2 class="major">Projects</h2>
+                    <h2 class="major">What I've built</h2>
                     <ol id="goals">
-                        <li><a href="https://amentaudio.com">
+                        <li><a href="https://amentaudio.com" tabindex="-1" aria-hidden="true">
                             <img alt="Ament Audio — VST plugin suite" src="images/amentaudio-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://amentaudio.com"><h3 class="project-title">Ament Audio</h3></a>
                             <p class="project-tags">C++ &middot; JUCE &middot; TypeScript &middot; Founder</p>
-                            <p><strong>Ament Audio</strong> — A commercial audio plugin company I founded and built end-to-end. Three VST plugins written from scratch in C++ with the JUCE framework: FREECODER (spectral processor), HALATION (eight-path pitch-shifted feedback engine), and LIMINAL (threshold-based ambient effect), all sold through a TypeScript storefront with free trials and bundle pricing. I own the entire product lifecycle: real-time DSP code, plugin UI, marketing site, payments, and support.</p></div></li>
-                        <li><a href="https://amenttech.com">
+                            <p>A commercial audio plugin company I founded and built end-to-end. Three VST plugins written from scratch in C++ with the JUCE framework: FREECODER (spectral processor), HALATION (eight-path pitch-shifted feedback engine), and LIMINAL (threshold-based ambient effect), all sold through a TypeScript storefront with free trials and bundle pricing. I own the entire product lifecycle: real-time DSP code, plugin UI, marketing site, payments, and support.</p></div></li>
+                        <li><a href="https://amenttech.com" tabindex="-1" aria-hidden="true">
                             <img alt="Ament Home and Tech Services — security and smart home installation" src="images/amenttech-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://amenttech.com"><h3 class="project-title">Ament Home &amp; Tech Services</h3></a>
                             <p class="project-tags">Business platform &middot; Booking &middot; Subscriptions &middot; Founder</p>
-                            <p><strong>Ament Home &amp; Tech</strong> — The customer platform for my licensed and insured smart-home, security, and network installation business serving Greater St. Augustine. I built the web application (service catalog, booking, and tiered care-plan subscriptions) and run the business behind it: CCTV/NVR systems, network security audits, Wi-Fi architecture, and smart-home integration across HomeKit, Google, and Alexa.</p></div></li>
-                        <li><a href="https://juanditobandito.com">
+                            <p>The customer platform for my licensed and insured smart-home, security, and network installation business serving Greater St. Augustine. I built the web application (service catalog, booking, and tiered care-plan subscriptions) and run the business behind it: CCTV/NVR systems, network security audits, Wi-Fi architecture, and smart-home integration across HomeKit, Google, and Alexa.</p></div></li>
+                        <li><a href="https://www.growkindred.com/" tabindex="-1" aria-hidden="true">
+                            <img alt="Kindred — donor and aspiring-parent matching marketplace home page" src="images/kindred-thumb.jpg" loading="lazy">
+                            </a><div class="project-body"><a href="https://www.growkindred.com/"><h3 class="project-title">Kindred</h3></a>
+                            <p class="project-tags">Next.js &middot; Marketplace &middot; Bilingual</p>
+                            <p>A matching marketplace that introduces donors and aspiring parents. Both sides browse profiles, express interest, and match, in English or Spanish. The product is deliberately the introduction and nothing more: every medical step stays with independent, licensed clinics, and the site says so plainly.</p></div></li>
+                        <li><a href="https://deckbook-demo.vercel.app/" tabindex="-1" aria-hidden="true">
+                            <img alt="Deckbook — crew board listing captains and mates with rates and availability" src="images/deckbook-thumb.jpg" loading="lazy">
+                            </a><div class="project-body"><a href="https://deckbook-demo.vercel.app/"><h3 class="project-title">Deckbook</h3></a>
+                            <p class="project-tags">Marketplace &middot; Booking &middot; Live demo</p>
+                            <p>A crew-booking board for the South Florida fishery. Independent captains, mates, and deckhands list their own services and set their own day rates. You can filter the board by role, home port, and open dates, or narrow it to crew whose licenses have passed admin review. Each listing shows its next two weeks of availability at a glance.</p></div></li>
+                        <li><a href="https://juanditobandito.com" tabindex="-1" aria-hidden="true">
                             <img alt="Juandito Bandito — postcard-style photography portfolio" src="images/juandito-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://juanditobandito.com"><h3 class="project-title">Juandito Bandito</h3></a>
                             <p class="project-tags">Client work &middot; Interactive UI &middot; Photography</p>
-                            <p><strong>Juandito Bandito</strong> — A postcard-styled portfolio and photo journal built for a Miami photographer. Polaroids you can drag and flip across "The Desk," a darkroom archive spanning 24 series and 169 frames, and a TV-themed "Movie Night" browsing mode, all designed to feel like mail from wherever the light is.</p></div></li>
-                        <li><a href="https://github.com/KelseyProgrammer/Venu">
+                            <p>A postcard-styled portfolio and photo journal built for a Miami photographer. Polaroids you can drag and flip across "The Desk," a darkroom archive spanning 24 series and 169 frames, and a TV-themed "Movie Night" browsing mode, all designed to feel like mail from wherever the light is.</p></div></li>
+                        <li><a href="https://github.com/KelseyProgrammer/Venu" tabindex="-1" aria-hidden="true">
                             <video src="images/venu2.mp4" autoplay loop muted playsinline aria-label="Venu event discovery app demo"></video>
                             </a><div class="project-body"><a href="https://github.com/KelseyProgrammer/Venu"><h3 class="project-title">Venu</h3></a>
                             <p class="project-tags">React &middot; TypeScript &middot; Stripe &middot; Firebase</p>
-                            <p><strong>Venu</strong> — A real-time, location-based event discovery platform. I built the QR ticketing flow, where Stripe handles payment and each ticket becomes a scannable code organizers validate at the door. I also wired up Firebase Cloud Messaging so events can send targeted reminders straight to attendees.</p></div></li>
-                        <li><a href="https://pulsehealthapp.netlify.app/">
+                            <p>A real-time, location-based event discovery platform. I built the QR ticketing flow, where Stripe handles payment and each ticket becomes a scannable code organizers validate at the door. I also wired up Firebase Cloud Messaging so events can send targeted reminders straight to attendees.</p></div></li>
+                        <li><a href="https://pulsehealthapp.netlify.app/" tabindex="-1" aria-hidden="true">
                             <img alt="Pulse Health patient portal — provider search and doctor listings" src="images/pulse-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://pulsehealthapp.netlify.app/"><h3 class="project-title">Pulse Health App</h3></a>
                             <p class="project-tags">React &middot; TypeScript &middot; Accessibility</p>
-                            <p><strong>Pulse Clinic</strong> — A patient portal built with React and TypeScript on a five-developer team guided by industry mentors. My pieces were the core UI components (search, modals, and the theme system), built accessibility-first so the portal holds up for patients using screen readers and other assistive tech.</p></div></li>
-                        <li><a href="https://project-manager-a0mx.onrender.com/">
+                            <p>A patient portal built with React and TypeScript on a five-developer team guided by industry mentors. My pieces were the core UI components (search, modals, and the theme system), built accessibility-first so the portal holds up for patients using screen readers and other assistive tech.</p></div></li>
+                        <li><a href="https://project-manager-a0mx.onrender.com/" tabindex="-1" aria-hidden="true">
                                 <video src="images/devsync.mp4" autoplay loop muted playsinline aria-label="DevSync project management app demo"></video>
                                 </a><div class="project-body"><a href="https://project-manager-a0mx.onrender.com/"><h3 class="project-title">DevSync</h3></a>
                             <p class="project-tags">Node &middot; Socket.IO &middot; Google OAuth</p>
-                            <p><strong>DevSync</strong> — A real-time project management platform serving over 100 users, built collaboratively with 100Devs. Socket.IO keeps task updates instant, Google OAuth handles authentication, and in-app chat keeps distributed teams connected.</p></div></li>
-                        <li><a href="https://spectralsalonagourahills.netlify.app/">
+                            <p>A real-time project management platform serving over 100 users, built collaboratively with 100Devs. Socket.IO keeps task updates instant, Google OAuth handles authentication, and in-app chat keeps distributed teams connected.</p></div></li>
+                        <li><a href="https://spectralsalonagourahills.netlify.app/" tabindex="-1" aria-hidden="true">
                                     <img alt="Spectral Salon — dark green salon website with team and services" src="images/spectral-thumb.jpg" loading="lazy">
                                     </a><div class="project-body"><a href="https://spectralsalonagourahills.netlify.app/"><h3 class="project-title">Spectral Salon</h3></a>
                             <p class="project-tags">Client work &middot; Responsive &middot; Booking</p>
-                            <p><strong>Spectral Salon</strong> — A modern, elegant website for a premium beauty salon in Agoura Hills: service showcases, appointment booking, and a gallery that reflects the salon's luxury positioning.</p></div></li>
+                            <p>A modern, elegant website for a premium beauty salon in Agoura Hills: service showcases, appointment booking, and a gallery that reflects the salon's luxury positioning.</p></div></li>
                     </ol>
                     <!-- Client testimonials — uncomment once real quotes arrive (verbatim, with permission):
                     <ul class="testimonials">
@@ -287,33 +297,31 @@
 
                 <!-- Contact Article -->
                 <article id="contact">
-                    <h2 class="major">Let's connect!</h2>
-                    <h3>I am currently accepting new freelance clients and interesting project opportunities</h3>
-                    <p>Email me at: <strong>Chrisament45@gmail.com</strong></p>
-                    <p>Or send me a message here:</p>
+                    <h2 class="major">How to reach me</h2>
+                    <h3>I'm taking on new freelance clients and interesting projects.</h3>
+                    <p>Email me at <a href="mailto:Chrisament45@gmail.com">Chrisament45@gmail.com</a>, or send a message here.</p>
                     <form method="post" action="https://getform.io/f/bnlqqwob">
                         <div class="fields">
                             <div class="field half">
                                 <label for="name">Name</label>
-                                <input type="text" name="name" id="name" />
+                                <input type="text" name="name" id="name" autocomplete="name" required />
                             </div>
                             <div class="field half">
                                 <label for="email">Email</label>
-                                <input type="text" name="email" id="email" />
+                                <input type="email" name="email" id="email" autocomplete="email" required />
                             </div>
                             <div class="field">
                                 <label for="message">Message</label>
-                                <textarea name="message" id="message" rows="4"></textarea>
+                                <textarea name="message" id="message" rows="4" required></textarea>
                             </div>
                         </div>
                         <ul class="actions">
-                            <li><input type="submit" value="Send Message" class="primary" /></li>
-                            <li><input type="reset" value="Reset" /></li>
+                            <li><input type="submit" value="Send message" class="primary" /></li>
                         </ul>
                     </form>
                     <ul class="icons">
-                        <li><a href="https://www.linkedin.com/in/christopher-ament/" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
-                        <li><a href="https://x.com/krix_ament" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
+                        <li><a href="https://www.linkedin.com/in/christopher-ament/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+                        <li><a href="https://x.com/krix_ament" class="icon brands fa-twitter"><span class="label">X (Twitter)</span></a></li>
                         <li><a href="https://github.com/KelseyProgrammer" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
                     </ul>
                 </article>
@@ -342,9 +350,11 @@
 
 				// Play project videos only while they are in the viewport
 				const projectVideos = document.querySelectorAll('#goals video');
+				const calmVideos = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				if (calmVideos) projectVideos.forEach(video => { video.removeAttribute('autoplay'); video.pause(); });
 				const videoObserver = new IntersectionObserver((entries) => {
 					entries.forEach(entry => {
-						if (entry.isIntersecting) {
+						if (entry.isIntersecting && !calmVideos) {
 							entry.target.play();
 						} else {
 							entry.target.pause();

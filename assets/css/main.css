@@ -1410,6 +1410,21 @@ a:hover {
 
 ::selection { background: var(--gold); color: #131110; }
 
+html { caret-color: var(--gold); accent-color: var(--gold); }
+
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Keyboard focus: one gold ring everywhere (the template removed outlines) */
+a:focus-visible,
+button:focus-visible,
+.button:focus-visible,
+input[type="submit"]:focus-visible {
+	outline: 2px solid var(--gold);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: #3a342c; border-radius: 4px; }
@@ -1491,7 +1506,7 @@ a:hover {
 	padding: 2.25rem 1rem;
 }
 
-#header .content .inner h1 {
+#header .content .inner .hero-kicker {
 	font-family: var(--mono);
 	font-size: max(11px, 0.75rem);
 	font-weight: 400;
@@ -1505,7 +1520,7 @@ a:hover {
 	animation: rise 0.8s ease 0.15s both;
 }
 
-#header .content .inner h2 {
+#header .content .inner h1 {
 	font-size: 3.4rem;
 	font-weight: 900;
 	letter-spacing: -0.02em;
@@ -1516,7 +1531,7 @@ a:hover {
 	animation: rise 0.8s ease 0.3s both;
 }
 
-#header .content .inner h3 {
+#header .content .inner .hero-lede {
 	font-size: 1.15rem;
 	font-weight: 400;
 	line-height: 1.55;
@@ -1610,8 +1625,6 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
 	#header .logo,
 	#header .content .inner h1,
-	#header .content .inner h2,
-	#header .content .inner h3,
 	#header .content .inner p,
 	#header nav { animation: none; }
 }
@@ -1719,7 +1732,7 @@ a:hover {
 	font-size: max(11px, 0.62rem);
 	letter-spacing: 0.22em;
 	text-transform: uppercase;
-	color: rgba(233, 218, 189, 0.4);
+	color: rgba(233, 218, 189, 0.62);
 	pointer-events: none;
 }
 
@@ -1754,7 +1767,9 @@ a:hover {
 
 @media screen and (max-width: 540px) {
 	.principles li { flex-direction: column; gap: 0.25rem; }
+	.principles li span { flex: 0 0 auto; } /* basis is a height once the row stacks */
 	.bio-scope { height: 180px; }
+	.bio-scope-label { letter-spacing: 0.1em; right: 0.9rem; }
 }
 
 /* Injected article close control: clearly separated, centered footer action */
@@ -1763,21 +1778,22 @@ a:hover {
 	width: -moz-max-content;
 	width: max-content;
 	margin: 2.5rem auto 0;
+	min-height: 2.75rem; /* 44px touch target */
 	padding: 0.75rem 2.2rem;
 	border: 1px solid var(--line-strong);
 	border-radius: 2px;
 	font-family: var(--mono);
-	font-size: 0.7rem;
+	font-size: max(11px, 0.7rem);
 	letter-spacing: 0.25em;
 	text-indent: 0.25em;
 	text-transform: uppercase;
-	color: var(--muted);
+	color: var(--muted) !important;
 	cursor: pointer;
 	transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 #main article .close:hover {
-	color: var(--gold);
+	color: var(--gold) !important;
 	border-color: var(--gold);
 }
 
@@ -1817,6 +1833,22 @@ a:hover {
 	margin: 0 0 1.25rem;
 	padding: 1.25rem;
 	transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#goals li { position: relative; }
+
+#goals .project-body > a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: 4px;
+}
+
+#goals .project-body > a:focus-visible { outline: none; }
+
+#goals li:has(a:focus-visible) {
+	outline: 2px solid var(--gold);
+	outline-offset: 3px;
 }
 
 #goals li:hover {
@@ -1964,7 +1996,7 @@ input[type="submit"].primary:hover {
 
 #toggle-approach:hover { color: var(--gold); border-color: var(--gold); }
 
-#main article form { margin-top: 0.5rem; display: inline-block; }
+#main article form { margin-top: 0.5rem; display: block; }
 
 input[type="text"],
 input[type="email"],
@@ -1982,7 +2014,8 @@ input[type="email"]:focus,
 textarea:focus {
 	border-color: var(--gold);
 	box-shadow: none;
-	outline: none;
+	outline: 1px solid var(--gold);
+	outline-offset: 0;
 }
 
 label {
@@ -1997,9 +2030,9 @@ label {
 
 @media screen and (max-width: 736px) {
 	#header .content { padding: 1.75rem 0.5rem; }
-	#header .content .inner h1 { font-size: max(11px, 0.68rem); letter-spacing: 0.32em; }
-	#header .content .inner h2 { font-size: 2.3rem; }
-	#header .content .inner h3 { font-size: 1.02rem; }
+	#header .content .inner .hero-kicker { font-size: max(11px, 0.68rem); letter-spacing: 0.32em; }
+	#header .content .inner h1 { font-size: 2.3rem; }
+	#header .content .inner .hero-lede { font-size: 1.02rem; }
 
 	#header nav ul {
 		flex-direction: column;
@@ -2032,8 +2065,22 @@ label {
 
 /* ---- Contact icons + footer ------------------------------------- */
 
-ul.icons li a { border-bottom: none; color: var(--muted); }
-ul.icons li a:hover { color: var(--gold); }
+ul.icons li a {
+	border-bottom: none;
+	color: var(--muted);
+	box-shadow: inset 0 0 0 1px var(--line-strong);
+	width: 2.75rem;
+	height: 2.75rem;
+	line-height: 2.75rem;
+	transition: color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+ul.icons li a:hover,
+ul.icons li a:active {
+	color: var(--gold);
+	background-color: rgba(217, 164, 65, 0.07);
+	box-shadow: inset 0 0 0 1px var(--gold);
+}
+ul.icons li a:focus-visible { border-radius: 100%; }
 
 #footer {
 	padding: 1.5rem;

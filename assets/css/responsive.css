@@ -79,14 +79,15 @@ img, video {
     }
     
     #header nav ul li a {
-        height: 2.5rem;
-        line-height: 2.5rem;
+        height: 2.75rem;
+        line-height: 2.75rem;
         padding: 0 0.75rem;
         font-size: max(11px, 0.8rem);
     }
     
     .fa-2x {
         font-size: 1.2rem !important;
+        padding: 0.75rem;
     }
 }
 
@@ -97,8 +98,8 @@ img, video {
     }
 
     #header nav ul li a {
-        height: 2rem;
-        line-height: 2rem;
+        height: 2.75rem;
+        line-height: 2.75rem;
         padding: 0 0.75rem;
         font-size: max(11px, 0.7rem);
     }
@@ -120,8 +121,8 @@ img, video {
     }
     
     #header nav ul li a {
-        height: 2rem;
-        line-height: 2rem;
+        height: 2.75rem;
+        line-height: 2.75rem;
     }
 }
 
