@@ -183,11 +183,6 @@
                         <h1>I'm Chris Ament,</h1>
                         <p class="hero-lede">a full-stack engineer who ships products end-to-end, from C++ audio plugins to smart-home platforms.</p>
                         <p>Founder of <a href="https://amentaudio.com">Ament Audio</a> and <a href="https://amenttech.com">Ament Home &amp; Tech</a>, open to full-time roles and freelance projects. Take a look around or <a href="#contact">get in touch</a>.</p>
-                        <p>
-                            <a href="https://www.linkedin.com/in/christopher-ament/" class="fa fa-linkedin fa-2x" aria-label="LinkedIn"></a>
-                            <a href="https://x.com/krix_ament" class="fa fa-twitter fa-2x" aria-label="X (Twitter)"></a>
-                            <a href="https://github.com/KelseyProgrammer" class="fa fa-github fa-2x" aria-label="GitHub"></a>
-                        </p>
                     </div>
                 </div>
                 <nav>
@@ -217,7 +212,6 @@
                         <span class="scope-hint">Drag to shape the wave</span>
                         <button type="button" class="scope-sound" aria-pressed="false">Sound off</button>
                     </div>
-                    <p class="panel-shortcut"><a href="resume.pdf">View resume (PDF) <span aria-hidden="true">&rarr;</span></a></p>
                     <p>I'm Christopher Ament, a full-stack engineer in St. Augustine, Florida. I build things end to end: real-time audio plugins in C++, web platforms for the two businesses I run, and sites and marketplaces for clients.</p>
 
                     <p>I came to software from music. I spent a decade performing and teaching guitar, and before that I pulled low-voltage wire, so Ament Audio and Ament Home &amp; Tech both grew out of work I had already done by hand. Writing code was the first thing that used all of it at once, and nothing has felt more right.</p>
@@ -282,12 +276,12 @@
                     </ol>
                     <h3 class="project-group" id="g-team">Team and earlier projects</h3>
                     <ol class="goals" aria-labelledby="g-team">
-                        <li><a href="https://github.com/KelseyProgrammer/Venu" tabindex="-1" aria-hidden="true">
+                        <li><a href="https://venu-nine.vercel.app/" tabindex="-1" aria-hidden="true">
                             <video src="images/venu2.mp4" autoplay loop muted playsinline aria-label="Venu event discovery app demo"></video>
-                            </a><div class="project-body"><a href="https://github.com/KelseyProgrammer/Venu"><h4 class="project-title">Venu</h4></a>
+                            </a><div class="project-body"><a href="https://venu-nine.vercel.app/"><h4 class="project-title">Venu</h4></a>
                             <p class="project-tags">React &middot; TypeScript &middot; Stripe &middot; Firebase</p>
                             <p>A real-time, location-based event discovery platform. I built the QR ticketing flow on Stripe and the Firebase push reminders that reach attendees.</p>
-                            <p class="project-dest">GitHub repo <span aria-hidden="true">&nearr;</span></p></div></li>
+                            <p class="project-dest">Live demo <span aria-hidden="true">&nearr;</span></p></div></li>
                         <li><a href="https://pulsehealthapp.netlify.app/" tabindex="-1" aria-hidden="true">
                             <img alt="Pulse Health patient portal — provider search and doctor listings" src="images/pulse-thumb.jpg" loading="lazy">
                             </a><div class="project-body"><a href="https://pulsehealthapp.netlify.app/"><h4 class="project-title">Pulse Health App</h4></a>
@@ -331,7 +325,8 @@
                             </div>
                             <div class="field">
                                 <label for="message">Message</label>
-                                <textarea name="message" id="message" rows="4" required></textarea>
+                                <p class="field-hint" id="message-hint">A sentence or two about the role or the project is enough to start.</p>
+                                <textarea name="message" id="message" rows="4" aria-describedby="message-hint" required></textarea>
                             </div>
                         </div>
                         <ul class="actions">

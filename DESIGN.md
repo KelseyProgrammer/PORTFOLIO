@@ -172,7 +172,7 @@ The landing screen is a single centred column: logo, a text block framed by a ha
 - **Root size:** the template scales the root font size by breakpoint, so rem values shrink on small screens. This is why pixel floors exist on labels.
 - **Touch targets:** nav rows, buttons, Close, and icon links are at least 44px, set in pixels because the root size shrinks on phones.
 - **Jump row:** the work view opens with three ghost buttons that scroll to its groups.
-- **Work view:** projects sit in three labelled groups (own products, client work, team and earlier projects), each a mono uppercase label in Paper above its cards. Numbering runs across the groups.
+- **Work view:** projects sit in three labelled groups (own products, client work, team and earlier projects), each a mono uppercase label in Paper above its cards.
 - **Close:** every panel has a Close at the top right and another at the bottom.
 
 ## Elevation & Depth
@@ -203,7 +203,7 @@ The components should feel like a quiet instrument panel.
 
 ### Cards / Containers
 - **Article panel:** Surface fill, 1px hairline, 4px radius, 2.75rem padding.
-- **Project card:** Surface raised fill, 1px hairline, 4px radius, 1.25rem padding. The whole card is one link. On hover it rises 3px, takes the card lift shadow, and its title turns gold. Each title carries a two-digit mono counter in gold.
+- **Project card:** Surface raised fill, 1px hairline, 4px radius, 1.25rem padding. The whole card is one link. On hover it rises 3px, takes the card lift shadow, and its title turns gold.
 - **Thumbnails:** 8:5, cropped from the top, framed by a hairline. Always a real screenshot or screen recording of the live project.
 - **Destination:** each card ends with a mono label in Paper naming where it leads (Live site, Live demo, GitHub repo); it turns gold with the card on hover.
 

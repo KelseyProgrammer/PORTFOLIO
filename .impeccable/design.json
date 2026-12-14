@@ -268,7 +268,7 @@
       "name": "Project Card",
       "kind": "card",
       "refersTo": "project-card",
-      "description": "One project: counter, title, mono tags, description. The whole card is the link.",
+      "description": "One project: title, mono tags, description. The whole card is the link.",
       "html": "<a class=\"ds-card\" href=\"#\"><h3><span>01</span>Ament Audio</h3><p class=\"ds-card-tags\">C++ &middot; JUCE &middot; TypeScript &middot; Founder</p><p class=\"ds-card-copy\">A commercial audio plugin company founded and built end-to-end.</p></a>",
       "css": ".ds-card { display: block; text-decoration: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 1.25rem; transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; } .ds-card h3 { margin: 0 0 0.3rem; font-family: var(--sans); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); transition: color 0.2s ease; } .ds-card h3 span { font-family: var(--mono); font-size: max(11px, 0.7rem); font-weight: 400; color: var(--gold); letter-spacing: 0.1em; vertical-align: 0.35em; margin-right: 0.8rem; } .ds-card-tags { margin: 0 0 0.75rem; font-family: var(--mono); font-size: max(11px, 0.68rem); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); } .ds-card-copy { margin: 0; font-family: var(--sans); font-size: 0.94rem; line-height: 1.7; color: var(--muted); } .ds-card:hover { border-color: var(--gold-soft); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(217, 164, 65, 0.07); } .ds-card:hover h3 { color: var(--gold); } .ds-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }"
     },
