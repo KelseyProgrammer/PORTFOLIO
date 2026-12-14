@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T21:58:12Z",
+  "title": "Design System: Christopher Ament Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "signal-gold": {
+        "role": "primary",
+        "displayName": "Signal Gold",
+        "canonical": "#d9a441",
+        "tonalRamp": [
+          "oklch(15% 0.130 80)",
+          "oklch(26% 0.130 80)",
+          "oklch(38% 0.130 80)",
+          "oklch(50% 0.130 80)",
+          "oklch(62% 0.130 80)",
+          "oklch(74% 0.130 80)",
+          "oklch(85% 0.130 80)",
+          "oklch(95% 0.130 80)"
+        ]
+      },
+      "signal-gold-bright": {
+        "role": "primary",
+        "displayName": "Signal Gold, bright",
+        "canonical": "#e5b355",
+        "tonalRamp": [
+          "oklch(15% 0.120 80)",
+          "oklch(26% 0.120 80)",
+          "oklch(38% 0.120 80)",
+          "oklch(50% 0.120 80)",
+          "oklch(62% 0.120 80)",
+          "oklch(74% 0.120 80)",
+          "oklch(85% 0.120 80)",
+          "oklch(95% 0.120 80)"
+        ]
+      },
+      "signal-gold-soft": {
+        "role": "primary",
+        "displayName": "Signal Gold, soft",
+        "canonical": "rgba(217, 164, 65, 0.35)",
+        "tonalRamp": [
+          "oklch(15% 0.060 80)",
+          "oklch(26% 0.060 80)",
+          "oklch(38% 0.060 80)",
+          "oklch(50% 0.060 80)",
+          "oklch(62% 0.060 80)",
+          "oklch(74% 0.060 80)",
+          "oklch(85% 0.060 80)",
+          "oklch(95% 0.060 80)"
+        ]
+      },
+      "darkroom": {
+        "role": "neutral",
+        "displayName": "Darkroom",
+        "canonical": "#131110",
+        "tonalRamp": [
+          "oklch(15% 0.005 75)",
+          "oklch(26% 0.005 75)",
+          "oklch(38% 0.005 75)",
+          "oklch(50% 0.005 75)",
+          "oklch(62% 0.005 75)",
+          "oklch(74% 0.005 75)",
+          "oklch(85% 0.005 75)",
+          "oklch(95% 0.005 75)"
+        ]
+      },
+      "scope-black": {
+        "role": "neutral",
+        "displayName": "Scope Black",
+        "canonical": "#0e0c0a",
+        "tonalRamp": [
+          "oklch(15% 0.006 75)",
+          "oklch(26% 0.006 75)",
+          "oklch(38% 0.006 75)",
+          "oklch(50% 0.006 75)",
+          "oklch(62% 0.006 75)",
+          "oklch(74% 0.006 75)",
+          "oklch(85% 0.006 75)",
+          "oklch(95% 0.006 75)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#1b1815",
+        "tonalRamp": [
+          "oklch(15% 0.008 75)",
+          "oklch(26% 0.008 75)",
+          "oklch(38% 0.008 75)",
+          "oklch(50% 0.008 75)",
+          "oklch(62% 0.008 75)",
+          "oklch(74% 0.008 75)",
+          "oklch(85% 0.008 75)",
+          "oklch(95% 0.008 75)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Surface, raised",
+        "canonical": "#221e1a",
+        "tonalRamp": [
+          "oklch(15% 0.010 75)",
+          "oklch(26% 0.010 75)",
+          "oklch(38% 0.010 75)",
+          "oklch(50% 0.010 75)",
+          "oklch(62% 0.010 75)",
+          "oklch(74% 0.010 75)",
+          "oklch(85% 0.010 75)",
+          "oklch(95% 0.010 75)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ede6d8",
+        "tonalRamp": [
+          "oklch(15% 0.020 85)",
+          "oklch(26% 0.020 85)",
+          "oklch(38% 0.020 85)",
+          "oklch(50% 0.020 85)",
+          "oklch(62% 0.020 85)",
+          "oklch(74% 0.020 85)",
+          "oklch(85% 0.020 85)",
+          "oklch(95% 0.020 85)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#a99e8a",
+        "tonalRamp": [
+          "oklch(15% 0.030 85)",
+          "oklch(26% 0.030 85)",
+          "oklch(38% 0.030 85)",
+          "oklch(50% 0.030 85)",
+          "oklch(62% 0.030 85)",
+          "oklch(74% 0.030 85)",
+          "oklch(85% 0.030 85)",
+          "oklch(95% 0.030 85)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(233, 218, 189, 0.14)",
+        "tonalRamp": [
+          "oklch(15% 0.040 85)",
+          "oklch(26% 0.040 85)",
+          "oklch(38% 0.040 85)",
+          "oklch(50% 0.040 85)",
+          "oklch(62% 0.040 85)",
+          "oklch(74% 0.040 85)",
+          "oklch(85% 0.040 85)",
+          "oklch(95% 0.040 85)"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline, strong",
+        "canonical": "rgba(233, 218, 189, 0.3)",
+        "tonalRamp": [
+          "oklch(15% 0.040 85)",
+          "oklch(26% 0.040 85)",
+          "oklch(38% 0.040 85)",
+          "oklch(50% 0.040 85)",
+          "oklch(62% 0.040 85)",
+          "oklch(74% 0.040 85)",
+          "oklch(85% 0.040 85)",
+          "oklch(95% 0.040 85)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the hero only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The heading of each article panel."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Article copy, in Muted."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Short uppercase mono labels: nav, buttons, tags, form labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-lift",
+        "value": "0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(217, 164, 65, 0.07)",
+        "purpose": "Project cards on hover only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "0.2s ease",
+        "purpose": "Colour, border, and background changes on hover and focus."
+      },
+      {
+        "name": "card",
+        "value": "0.25s ease",
+        "purpose": "Project card rise, border, and shadow on hover."
+      },
+      {
+        "name": "rise",
+        "value": "0.8s ease, 14px translateY, 0.15s stagger",
+        "purpose": "Hero entrance; removed under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "principles-stack",
+        "value": "540px"
+      },
+      {
+        "name": "mobile",
+        "value": "736px"
+      },
+      {
+        "name": "card-stack",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one gold action in a view.",
+      "html": "<button class=\"ds-btn-primary\">Send message</button>",
+      "css": ".ds-btn-primary { font-family: var(--mono); font-size: max(11px, 0.72rem); font-weight: 400; letter-spacing: 0.22em; text-indent: 0.22em; text-transform: uppercase; line-height: 1; background: var(--gold); color: #131110; border: 1px solid var(--gold); border-radius: 2px; padding: 0.85rem 1.5rem; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-btn-primary:hover { background: #e5b355; border-color: #e5b355; } .ds-btn-primary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary actions and the Close control.",
+      "html": "<button class=\"ds-btn-ghost\">Close</button>",
+      "css": ".ds-btn-ghost { font-family: var(--mono); font-size: max(11px, 0.72rem); font-weight: 400; letter-spacing: 0.22em; text-indent: 0.22em; text-transform: uppercase; line-height: 1; background: none; color: var(--text); border: 1px solid var(--line-strong); border-radius: 2px; padding: 0.85rem 1.5rem; min-height: 2.75rem; cursor: pointer; transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease; } .ds-btn-ghost:hover { border-color: var(--gold); color: var(--gold); background-color: rgba(217, 164, 65, 0.06); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "The landing screen's three-cell nav.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Who I am</a><a href=\"#\">What I've built</a><a href=\"#\">How to reach me</a></nav>",
+      "css": ".ds-nav { display: inline-flex; border: 1px solid var(--line); border-radius: 2px; } .ds-nav a { display: block; height: 2.75rem; line-height: 2.75rem; padding: 0 1.25rem; font-family: var(--mono); font-size: max(11px, 0.7rem); letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-left: 1px solid var(--line); transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; } .ds-nav a:first-child { border-left: 0; } .ds-nav a:hover { color: var(--gold); background-color: rgba(217, 164, 65, 0.07); box-shadow: inset 0 -2px 0 var(--gold); } .ds-nav a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Recessed text field with a mono label.",
+      "html": "<label class=\"ds-field\"><span>Name</span><input type=\"text\"></label>",
+      "css": ".ds-field { display: block; } .ds-field span { display: block; margin-bottom: 0.5rem; font-family: var(--mono); font-size: max(11px, 0.7rem); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); } .ds-field input { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 2px; color: var(--text); padding: 0.75rem; font-family: var(--sans); font-size: 1rem; caret-color: var(--gold); } .ds-field input:focus { border-color: var(--gold); outline: 1px solid var(--gold); outline-offset: 0; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "One project: counter, title, mono tags, description. The whole card is the link.",
+      "html": "<a class=\"ds-card\" href=\"#\"><h3><span>01</span>Ament Audio</h3><p class=\"ds-card-tags\">C++ &middot; JUCE &middot; TypeScript &middot; Founder</p><p class=\"ds-card-copy\">A commercial audio plugin company founded and built end-to-end.</p></a>",
+      "css": ".ds-card { display: block; text-decoration: none; background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 1.25rem; transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; } .ds-card h3 { margin: 0 0 0.3rem; font-family: var(--sans); font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); transition: color 0.2s ease; } .ds-card h3 span { font-family: var(--mono); font-size: max(11px, 0.7rem); font-weight: 400; color: var(--gold); letter-spacing: 0.1em; vertical-align: 0.35em; margin-right: 0.8rem; } .ds-card-tags { margin: 0 0 0.75rem; font-family: var(--mono); font-size: max(11px, 0.68rem); letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); } .ds-card-copy { margin: 0; font-family: var(--sans); font-size: 0.94rem; line-height: 1.7; color: var(--muted); } .ds-card:hover { border-color: var(--gold-soft); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(217, 164, 65, 0.07); } .ds-card:hover h3 { color: var(--gold); } .ds-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Heading",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Panel heading on a hairline rule with a gold lead.",
+      "html": "<h2 class=\"ds-heading\">What I've built</h2>",
+      "css": ".ds-heading { position: relative; width: max-content; margin: 0; padding-bottom: 0.75rem; font-family: var(--sans); font-size: 1.6rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); border-bottom: 1px solid var(--line); } .ds-heading::after { content: ''; position: absolute; left: 0; bottom: -1px; width: 3.5rem; height: 1px; background: var(--gold); }"
+    },
+    {
+      "name": "Principle Row",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Gold mono label beside a sentence, divided by hairlines.",
+      "html": "<div class=\"ds-principle\"><span>Build</span>Clean, maintainable code and purposeful applications built to last.</div>",
+      "css": ".ds-principle { display: flex; align-items: baseline; gap: 1.25rem; padding: 0.8rem 0.25rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 0.94rem; line-height: 1.6; color: var(--muted); } .ds-principle span { flex: 0 0 7.5rem; font-family: var(--mono); font-size: max(11px, 0.68rem); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Warm Darkroom",
+    "overview": "The page is a dark room with one light in it. Everything sits on a near-black warm charcoal, and the only colour is a single gold that behaves like a signal: it draws the waveforms in the hero, traces the oscilloscope in the bio, marks the labels, and lights whatever the visitor touches. Nothing else competes with it.\n\nThe owner is an audio engineer and plugin developer, so the room's instruments are audio instruments. Motion and decoration extend one language, the audio signal (waveforms, a scope trace, drifting dust, gold flakes off the cursor), and no second metaphor is introduced. The components read as a quiet instrument panel: hairline frames, mono uppercase labels, and nothing raised until it is touched.\n\nThe system is deliberately small. Two typefaces, one accent, three corner radii, and one hover response. Designed placeholder graphics were rejected for this project; project imagery is always a real screenshot of the live site.",
+    "keyCharacteristics": [
+      "Near-black warm charcoal ground with a faint film grain and a soft gold glow from the top edge.",
+      "One accent, Signal Gold, used for signal drawing, labels, the primary action, and interaction states.",
+      "Hairline borders define every surface; shadow appears only on hover.",
+      "Satoshi for all reading text; Geist Mono for short uppercase labels.",
+      "Audio-signal motif carried by two canvases: the hero waveforms and the bio oscilloscope."
+    ],
+    "rules": [
+      {
+        "name": "The One Light Rule",
+        "body": "Signal Gold is the only hue on the page. No second accent, no status colours, no tinted sections.",
+        "section": "colors"
+      },
+      {
+        "name": "The Earned Gold Rule",
+        "body": "At rest, gold marks only signal drawing, labels, the section-rule lead, and the single primary action in a view. Everything else turns gold only in response to hover or focus.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Satoshi speaks; Geist Mono labels. Never add a third family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Eleven Pixel Floor Rule",
+        "body": "Every mono label sets its size as `max(11px, Xrem)`. New label styles keep the floor.",
+        "section": "typography"
+      },
+      {
+        "name": "The Labels Only Rule",
+        "body": "Mono uppercase is for short labels of a few words. Sentences are always Satoshi in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Until Touched Rule",
+        "body": "No surface casts a shadow at rest. Lift and glow are a response to hover.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reuse the CSS custom properties at the top of the design layer in `assets/css/main.css` for every colour.",
+      "Do keep gold as the only hue, and reserve its resting use for signal, labels, and one primary action per view.",
+      "Do extend the audio-signal language when adding visuals.",
+      "Do use real screenshots of live sites for project thumbnails (1600 by 960 capture, scaled to 800px wide).",
+      "Do give every mono label a `max(11px, Xrem)` size.",
+      "Do keep a visible gold focus ring on every interactive element and 44px touch targets on small screens.",
+      "Do honour `prefers-reduced-motion` for any new motion."
+    ],
+    "donts": [
+      "Don't add a third typeface.",
+      "Don't add a second accent colour or coloured status states.",
+      "Don't use designed placeholder graphics or generated imagery for projects.",
+      "Don't introduce a visual metaphor outside the audio signal.",
+      "Don't give surfaces a resting shadow.",
+      "Don't set sentences in mono uppercase."
+    ]
+  }
+}
