@@ -177,6 +177,9 @@
                 <div class="logo">
                     <span><img src="images/sun-solid.svg" alt=""></span>
                 </div>
+                <div class="strum-zone" aria-hidden="true"></div>
+                <button type="button" class="strum-sound" aria-label="Turn the strings' sound on" aria-describedby="strum-help" hidden>Sound off</button>
+                <span class="strum-help" id="strum-help">Six strings run behind the logo. Drag across them to strum. With this button focused, keys 1 to 6 pluck one string each.</span>
                 <div class="content">
                     <div class="inner">
                         <p class="hero-kicker">Welcome,</p>
@@ -184,14 +187,6 @@
                         <p class="hero-lede">a full-stack engineer who ships products end-to-end, from C++ audio plugins to smart-home platforms.</p>
                         <p>Founder of <a href="https://amentaudio.com">Ament Audio</a> and <a href="https://amenttech.com">Ament Home &amp; Tech</a>, open to full-time roles and freelance projects. Take a look around or <a href="#contact">get in touch</a>.</p>
                     </div>
-                </div>
-                <div class="audience" role="group" aria-labelledby="audience-label" hidden>
-                    <span class="audience-label" id="audience-label">I'm here to</span>
-                    <div class="audience-switch">
-                        <button type="button" data-audience="hiring" aria-pressed="false">Hire an engineer</button>
-                        <button type="button" data-audience="client" aria-pressed="false">Start a project</button>
-                    </div>
-                    <p class="audience-status" role="status" data-text-hiring="Leading with the resume, my own products, and team work." data-text-client="Leading with client work and how to start a conversation.">Pick one and the site leads with what you need.</p>
                 </div>
                 <nav>
                     <ul>
@@ -201,7 +196,7 @@
                         <li><a href="resume.pdf">Resume (PDF)</a></li>
                     </ul>
                 </nav>
-                <ul class="proof" aria-label="Three kinds of work" data-reorder>
+                <ul class="proof" aria-label="Three kinds of work">
                     <li><a href="#work" data-group="g-own"><img src="images/amentaudio-thumb.jpg" alt="" width="800" height="480"><span class="proof-kind">My own products</span><span class="proof-count">2 companies, founded and built</span></a></li>
                     <li><a href="#work" data-group="g-client"><img src="images/kindred-thumb.jpg" alt="" width="800" height="480"><span class="proof-kind">Client work</span><span class="proof-count">4 sites and marketplaces</span></a></li>
                     <li><a href="#work" data-group="g-team"><img src="images/pulse-thumb.jpg" alt="" width="800" height="480"><span class="proof-kind">Team and earlier projects</span><span class="proof-count">3 collaborative builds</span></a></li>
@@ -237,20 +232,20 @@
                     <p>That is why I care about the whole product and not only the part on screen: the DSP and the storefront, the booking flow and the install it books. Away from the keyboard I'm still a musician and audio engineer, and a husband and father.</p>
 
                     <ul class="panel-actions">
-                        <li data-lead="default hiring"><a class="button primary" href="resume.pdf">View resume (PDF)</a></li>
-                        <li data-lead="client"><a class="button" href="#work">See what I've built</a></li>
+                        <li><a class="button primary" href="resume.pdf">View resume (PDF)</a></li>
+                        <li><a class="button" href="#work">See what I've built</a></li>
                     </ul>
                 </article>
 
                 <!-- Work Article -->
                 <article id="work">
                     <h2 class="major">What I've built</h2>
-                    <nav class="group-index" aria-label="Jump to a group of projects" data-reorder>
+                    <nav class="group-index" aria-label="Jump to a group of projects">
                         <button type="button" data-group="g-own">My own products</button>
                         <button type="button" data-group="g-client">Client work</button>
                         <button type="button" data-group="g-team">Team and earlier projects</button>
                     </nav>
-                    <div class="project-sets" data-reorder>
+                    <div class="project-sets">
                     <div class="project-set" data-group="g-own">
                     <h3 class="project-group" id="g-own">My own products</h3>
                     <ol class="goals featured" aria-labelledby="g-own">
@@ -327,17 +322,17 @@
                         <li><blockquote>"QUOTE"</blockquote><cite>&mdash; Spectral Salon, Agoura Hills</cite></li>
                     </ul>
                     -->
-                    <p class="project-cta" data-text-hiring="Hiring for work like this?">Want something like this for your own business or idea?</p>
+                    <p class="project-cta">Want something like this for your own business or idea?</p>
                     <ul class="panel-actions">
-                        <li data-lead="default client"><a class="button primary" href="#contact">Start a conversation</a></li>
-                        <li data-lead="hiring"><a class="button" href="resume.pdf">View resume (PDF)</a></li>
+                        <li><a class="button primary" href="#contact">Start a conversation</a></li>
+                        <li><a class="button" href="resume.pdf">View resume (PDF)</a></li>
                     </ul>
                 </article>
 
                 <!-- Contact Article -->
                 <article id="contact">
                     <h2 class="major">How to reach me</h2>
-                    <h3 data-text-hiring="I'm open to full-time engineering roles." data-text-client="I'm open to new freelance projects.">I'm open to full-time engineering roles and new freelance projects.</h3>
+                    <h3>I'm open to full-time engineering roles and new freelance projects.</h3>
                     <p>Email me at <a href="mailto:Chrisament45@gmail.com">Chrisament45@gmail.com</a>, or send a message here.</p>
                     <form method="post" action="https://getform.io/f/bnlqqwob">
                         <div class="fields">
@@ -351,7 +346,7 @@
                             </div>
                             <div class="field">
                                 <label for="message">Message</label>
-                                <p class="field-hint" id="message-hint" data-text-hiring="A sentence or two about the role is enough to start." data-text-client="A sentence or two about the project is enough to start.">A sentence or two about the role or the project is enough to start.</p>
+                                <p class="field-hint" id="message-hint">A sentence or two about the role or the project is enough to start.</p>
                                 <textarea name="message" id="message" rows="4" aria-describedby="message-hint" required></textarea>
                             </div>
                         </div>
@@ -424,76 +419,6 @@
 			});
 		</script>
             <script>
-                // Audience switch: the visitor says why they are here and the site leads with that.
-                // Nothing is hidden in either mode; groups, actions, and a few lines of copy reorder.
-                (function() {
-                    var box = document.querySelector('.audience');
-                    if (!box) return;
-                    var buttons = box.querySelectorAll('button[data-audience]');
-                    var ORDER = {
-                        'default': ['g-own', 'g-client', 'g-team'],
-                        hiring: ['g-own', 'g-team', 'g-client'],
-                        client: ['g-client', 'g-own', 'g-team']
-                    };
-                    var swaps = document.querySelectorAll('[data-text-hiring], [data-text-client]');
-                    swaps.forEach(function(el) { el.setAttribute('data-text-default', el.textContent); });
-
-                    function groupOf(el) {
-                        if (el.dataset.group) return el.dataset.group;
-                        var inner = el.querySelector('[data-group]');
-                        return inner ? inner.dataset.group : null;
-                    }
-
-                    function apply(mode) {
-                        var key = mode || 'default';
-                        if (mode) document.body.setAttribute('data-audience', mode);
-                        else document.body.removeAttribute('data-audience');
-
-                        buttons.forEach(function(b) {
-                            b.setAttribute('aria-pressed', b.dataset.audience === mode ? 'true' : 'false');
-                        });
-
-                        swaps.forEach(function(el) {
-                            var text = el.getAttribute('data-text-' + key) || el.getAttribute('data-text-default');
-                            if (el.textContent !== text) el.textContent = text;
-                        });
-
-                        document.querySelectorAll('[data-reorder]').forEach(function(list) {
-                            var items = Array.prototype.slice.call(list.children);
-                            ORDER[key].forEach(function(group) {
-                                items.forEach(function(item) { if (groupOf(item) === group) list.appendChild(item); });
-                            });
-                        });
-
-                        document.querySelectorAll('.panel-actions').forEach(function(list) {
-                            var items = Array.prototype.slice.call(list.children);
-                            items.forEach(function(item) {
-                                var leads = (' ' + (item.getAttribute('data-lead') || '') + ' ').indexOf(' ' + key + ' ') !== -1;
-                                var link = item.querySelector('.button');
-                                if (link) link.classList.toggle('primary', leads);
-                                if (leads) list.insertBefore(item, list.firstChild);
-                            });
-                        });
-
-                        try {
-                            if (mode) sessionStorage.setItem('audience', mode);
-                            else sessionStorage.removeItem('audience');
-                        } catch (e) {}
-                    }
-
-                    buttons.forEach(function(b) {
-                        b.addEventListener('click', function() {
-                            apply(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.audience);
-                        });
-                    });
-
-                    box.hidden = false;
-                    var saved = null;
-                    try { saved = sessionStorage.getItem('audience'); } catch (e) {}
-                    if (saved === 'hiring' || saved === 'client') apply(saved);
-                })();
-            </script>
-            <script>
                 // Contact form: send in place, report the outcome in words, never lose the typed message
                 (function() {
                     var form = document.querySelector('#contact form');
@@ -538,7 +463,39 @@
                 })();
             </script>
             <script>
-                // Hero signal: layered drifting waveforms + parallax dust
+                // One audio engine for the page (hero strings and the bio synth), with the phone handling
+                // in one place. iOS mutes Web Audio when the ringer switch is silent and suspends the
+                // context freely: ask for a playback session where the browser offers one, keep a silent
+                // looping clip playing as the fallback that lifts the mute, and resume on every gesture.
+                window.siteAudio = (function() {
+                    var Ctor = window.AudioContext || window.webkitAudioContext;
+                    var ctx = null, clip = null, holders = {};
+                    function any() { for (var k in holders) if (holders[k]) return true; return false; }
+                    return {
+                        supported: !!Ctor,
+                        context: function() { if (!ctx && Ctor) ctx = new Ctor(); return ctx; },
+                        wake: function() { if (ctx && ctx.state !== 'running' && ctx.resume) ctx.resume(); },
+                        hold: function(who, on) {
+                            holders[who] = !!on;
+                            var want = any();
+                            try { if (navigator.audioSession) navigator.audioSession.type = want ? 'playback' : 'auto'; } catch (e) {}
+                            if (want) {
+                                if (!clip) {
+                                    clip = new Audio('data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');
+                                    clip.loop = true;
+                                    clip.setAttribute('playsinline', '');
+                                }
+                                var p = clip.play();
+                                if (p && p.catch) p.catch(function() {});
+                            } else if (clip) {
+                                clip.pause();
+                            }
+                        }
+                    };
+                })();
+            </script>
+            <script>
+                // Hero signal: drifting waveforms, dust, and six strings across the logo that pluck when crossed
                 (function() {
                     if (location.search.indexOf('noanim') !== -1) return;
                     var canvas = document.getElementById('hero-signal');
@@ -548,8 +505,8 @@
                     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                     var W, H, dpr;
                     var t = 0;
-                    var scrollY = 0;
                     var running = true;
+                    var scrolling = false, scrollTimer = null;
 
                     function resize() {
                         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -558,11 +515,20 @@
                         canvas.width = W * dpr;
                         canvas.height = H * dpr;
                         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        if (typeof layoutStrings === 'function') layoutStrings();
                     }
                     resize();
-                    window.addEventListener('resize', resize);
+                    // Resize only when the hero itself changes size. A phone's address bar sliding
+                    // away fires window resize mid-scroll, and re-allocating the canvas then stutters.
+                    if (window.ResizeObserver) {
+                        new ResizeObserver(function() {
+                            if (header.offsetWidth !== W || header.offsetHeight !== H) { resize(); if (reduceMotion) draw(); }
+                        }).observe(header);
+                    } else {
+                        window.addEventListener('resize', resize);
+                    }
 
-                    // Dust motes in three parallax depth bands
+                    // Dust motes in three depth bands
                     var motes = [];
                     var MOTES = window.innerWidth < 737 ? 22 : 42;
                     for (var i = 0; i < MOTES; i++) {
@@ -634,6 +600,184 @@
                         }
                     }
 
+                    // ---- Strings ---------------------------------------------------------
+                    // Six strings cross the logo like a guitar's across its sound hole. A pointer that
+                    // crosses one plucks it there. The motion is the textbook plucked-string solution:
+                    // a sum of harmonics whose weights depend on where along the string it was picked,
+                    // with the higher harmonics dying away first.
+                    var logo = header.querySelector('.logo');
+                    var zone = header.querySelector('.strum-zone');
+                    var soundBtn = header.querySelector('.strum-sound');
+                    var STRINGS = 6, HARMONICS = 7, GAP = 12;
+                    var strings = [], stringGrad = null, sinTable = [], cols = 0, bandTop = 0;
+                    var heroSound = false, voices = null, master = null;
+                    var NOTES = [164.81, 220.00, 293.66, 392.00, 493.88, 659.25]; // E3 A3 D4 G4 B4 E5: standard tuning, up an octave so small speakers carry it
+                    for (var si = 0; si < STRINGS; si++) strings.push({ y: 0, plucks: [], last: 0 });
+
+                    function layoutStrings() {
+                        if (!logo) return;
+                        var hr = header.getBoundingClientRect(), lr = logo.getBoundingClientRect();
+                        var mid = lr.top - hr.top + lr.height / 2;
+                        bandTop = mid - GAP * (STRINGS - 1) / 2;
+                        for (var i = 0; i < STRINGS; i++) strings[i].y = bandTop + i * GAP;
+                        stringGrad = ctx.createLinearGradient(0, 0, W, 0);
+                        stringGrad.addColorStop(0, 'rgba(217, 164, 65, 0)');
+                        stringGrad.addColorStop(0.18, 'rgba(217, 164, 65, 1)');
+                        stringGrad.addColorStop(0.82, 'rgba(217, 164, 65, 1)');
+                        stringGrad.addColorStop(1, 'rgba(217, 164, 65, 0)');
+                        cols = Math.max(2, Math.ceil(W / 4));
+                        sinTable = [];
+                        for (var n = 1; n <= HARMONICS; n++) {
+                            var row = new Float32Array(cols + 1);
+                            for (var c = 0; c <= cols; c++) row[c] = Math.sin(n * Math.PI * c / cols);
+                            sinTable.push(row);
+                        }
+                        if (zone) {
+                            zone.style.top = (bandTop - 16) + 'px';
+                            zone.style.height = (GAP * (STRINGS - 1) + 32) + 'px';
+                        }
+                        if (soundBtn) soundBtn.style.top = mid + 'px';
+                    }
+
+                    function pluck(i, x0, strength) {
+                        var now = performance.now();
+                        var st = strings[i];
+                        if (now - st.last < 90) return;
+                        st.last = now;
+                        x0 = Math.min(0.9, Math.max(0.1, x0));
+                        var weights = [];
+                        for (var n = 1; n <= HARMONICS; n++) {
+                            weights.push(2 / (n * n * Math.PI * Math.PI * x0 * (1 - x0)) * Math.sin(n * Math.PI * x0));
+                        }
+                        if (st.plucks.length > 1) st.plucks.shift();
+                        st.plucks.push({ t0: now, amp: 4 + strength * 9, w: weights });
+                        if (heroSound && voices) {
+                            window.siteAudio.wake();
+                            var actx = window.siteAudio.context();
+                            var src = actx.createBufferSource();
+                            src.buffer = voices[i];
+                            var g = actx.createGain();
+                            g.gain.value = 0.18 + strength * 0.32;
+                            src.connect(g);
+                            g.connect(master);
+                            src.start();
+                        }
+                        if (reduceMotion) draw();
+                    }
+
+                    function drawStrings() {
+                        if (!stringGrad) return;
+                        var now = performance.now();
+                        ctx.strokeStyle = stringGrad;
+                        for (var i = 0; i < STRINGS; i++) {
+                            var st = strings[i];
+                            var hz = 2.4 + i * 0.55;               // seen, not heard: slow enough to read as a string
+                            var live = [];
+                            for (var k = st.plucks.length - 1; k >= 0; k--) {
+                                var age = (now - st.plucks[k].t0) / 1000;
+                                if (age > 3.2 || reduceMotion) { st.plucks.splice(k, 1); continue; }
+                                var p = st.plucks[k], coef = new Float32Array(HARMONICS);
+                                for (var n = 1; n <= HARMONICS; n++) {
+                                    coef[n - 1] = p.amp * p.w[n - 1] * Math.cos(n * hz * Math.PI * 2 * age) * Math.exp(-age * (0.9 + 0.55 * n));
+                                }
+                                live.push(coef);
+                            }
+                            ctx.globalAlpha = live.length ? 0.62 : 0.3;
+                            ctx.lineWidth = 1.7 - i * 0.16;      // wound low strings are thicker
+                            ctx.beginPath();
+                            if (!live.length) {
+                                ctx.moveTo(0, st.y); ctx.lineTo(W, st.y);
+                            } else {
+                                for (var c = 0; c <= cols; c++) {
+                                    var d = 0;
+                                    for (var q = 0; q < live.length; q++) {
+                                        for (var h = 0; h < HARMONICS; h++) d += live[q][h] * sinTable[h][c];
+                                    }
+                                    if (c === 0) ctx.moveTo(0, st.y + d); else ctx.lineTo(c / cols * W, st.y + d);
+                                }
+                            }
+                            ctx.stroke();
+                        }
+                        ctx.globalAlpha = 1;
+                    }
+
+                    // Crossing a string plucks it; faster crossings pluck harder
+                    var lastY = null;
+                    function strum(e) {
+                        var r = header.getBoundingClientRect();
+                        var x = e.clientX - r.left, y = e.clientY - r.top;
+                        if (lastY !== null && y !== lastY) {
+                            var speed = Math.min(1, Math.abs(y - lastY) / 28);
+                            var lo = Math.min(lastY, y), hi = Math.max(lastY, y);
+                            for (var i = 0; i < STRINGS; i++) {
+                                if (strings[i].y > lo && strings[i].y <= hi) pluck(i, x / W, 0.25 + speed * 0.75);
+                            }
+                        }
+                        lastY = y;
+                    }
+                    header.addEventListener('pointermove', strum);
+                    header.addEventListener('pointerdown', function(e) {
+                        if (e.target.closest && e.target.closest('a, button')) { lastY = null; return; }
+                        var r = header.getBoundingClientRect();
+                        var y = e.clientY - r.top, best = -1, dist = 9;
+                        for (var i = 0; i < STRINGS; i++) {
+                            if (Math.abs(strings[i].y - y) < dist) { dist = Math.abs(strings[i].y - y); best = i; }
+                        }
+                        if (best >= 0) pluck(best, (e.clientX - r.left) / W, 0.6);
+                        lastY = y;
+                    });
+                    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(type) {
+                        header.addEventListener(type, function(e) { if (type !== 'pointerup' || e.pointerType !== 'mouse') lastY = null; });
+                    });
+
+                    // Sound: each string is rendered once with Karplus-Strong (a burst of noise fed
+                    // round a delay line with a little averaging), which is what gives a plucked tone.
+                    function renderVoices(actx) {
+                        var sr = actx.sampleRate, out = [];
+                        for (var i = 0; i < STRINGS; i++) {
+                            var len = Math.floor(sr * 2.2), period = Math.round(sr / NOTES[i]);
+                            var buf = actx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+                            var prev = 0;
+                            for (var k = 0; k < period; k++) { prev = 0.5 * prev + 0.5 * (Math.random() * 2 - 1); d[k] = prev; }
+                            for (var m = period; m < len; m++) d[m] = 0.996 * 0.5 * (d[m - period] + d[m - period - 1 < 0 ? 0 : m - period - 1]);
+                            var fade = Math.floor(sr * 0.25);
+                            for (var f = 0; f < fade; f++) d[len - 1 - f] *= f / fade;
+                            out.push(buf);
+                        }
+                        return out;
+                    }
+
+                    if (soundBtn && window.siteAudio.supported) {
+                        soundBtn.hidden = false;
+                        soundBtn.addEventListener('click', function() {
+                            heroSound = !heroSound;
+                            window.siteAudio.hold('hero', heroSound);
+                            if (heroSound) {
+                                var actx = window.siteAudio.context();
+                                window.siteAudio.wake();
+                                if (!voices) {
+                                    voices = renderVoices(actx);
+                                    master = actx.createDynamicsCompressor();
+                                    master.threshold.value = -16;
+                                    master.ratio.value = 10;
+                                    master.connect(actx.destination);
+                                }
+                            }
+                            soundBtn.classList.toggle('is-on', heroSound);
+                            soundBtn.textContent = heroSound ? 'Sound on' : 'Sound off';
+                            soundBtn.setAttribute('aria-label', heroSound ? "Turn the strings' sound off" : "Turn the strings' sound on");
+                        });
+                        soundBtn.addEventListener('keydown', function(e) {
+                            var n = parseInt(e.key, 10);
+                            if (n >= 1 && n <= STRINGS) pluck(n - 1, 0.5, 0.6);
+                        });
+                        header.addEventListener('touchend', function() { if (heroSound) window.siteAudio.wake(); }, { passive: true });
+                        // The landing is hidden while a view is open, so its playback session rests too
+                        window.addEventListener('hashchange', function() {
+                            if (heroSound) window.siteAudio.hold('hero', !location.hash || location.hash === '#');
+                        });
+                    }
+
                     function wave(baseY, amp, freq, speed, alpha, tOff) {
                         ctx.beginPath();
                         for (var x = 0; x <= W; x += 3) {
@@ -656,13 +800,12 @@
                         wave(H * 0.80, 26 * breathe, 2.2, 0.55, 0.14, 0);
                         wave(H * 0.82, 40 * breathe, 1.4, 0.38, 0.09, 2.1);
                         wave(H * 0.78, 14 * breathe, 3.6, 0.80, 0.20, 4.4);
-                        wave(H * 0.16, 18 * breathe, 2.8, -0.45, 0.07, 1.3);
 
                         for (var i = 0; i < motes.length; i++) {
                             var m = motes[i];
                             m.y -= m.vy * m.depth * 0.01;
                             if (m.y < -0.02) { m.y = 1.02; m.x = Math.random(); }
-                            var py = (m.y * H) + scrollY * (1 - m.depth) * 0.35; // parallax vs scroll
+                            var py = m.y * H;
                             var twinkle = 0.5 + 0.5 * Math.sin(t * 1.3 + m.tw);
                             ctx.beginPath();
                             ctx.arc(m.x * W, py, m.r * m.depth, 0, Math.PI * 2);
@@ -670,21 +813,30 @@
                             ctx.fill();
                         }
 
+                        drawStrings();
                         drawSparks();
                     }
 
                     function loop() {
-                        if (running) {
-                            if (header.offsetWidth !== W || header.offsetHeight !== H) resize();
+                        // The canvas holds its last frame while the page is scrolling, so the
+                        // browser's frame budget goes to the scroll itself.
+                        if (running && !scrolling) {
                             t += 0.016;
                             draw();
                         }
                         if (!reduceMotion) requestAnimationFrame(loop);
                     }
 
+                    layoutStrings();
                     if (reduceMotion) {
                         draw(); // single calm frame, no animation
                     } else {
+                        // One soft strum after the entrance shows the lines are strings
+                        setTimeout(function() {
+                            for (var i = 0; i < STRINGS; i++) (function(i) {
+                                setTimeout(function() { var was = heroSound; heroSound = false; pluck(i, 0.42, 0.35); heroSound = was; }, i * 70);
+                            })(i);
+                        }, 1900);
                         // Pause when hero is offscreen or tab hidden
                         new IntersectionObserver(function(entries) {
                             running = entries[0].isIntersecting;
@@ -693,28 +845,11 @@
                             running = running && !document.hidden;
                             if (!document.hidden) running = true;
                         });
-                        // Gentle parallax: hero recedes slower than the page scrolls.
-                        // Stands down while an article overlay is open so closing
-                        // never returns to a hidden landing page.
-                        function resetHeader() {
-                            header.style.transform = '';
-                            header.style.opacity = '';
-                            scrollY = 0;
-                        }
                         window.addEventListener('scroll', function() {
-                            if (document.body.classList.contains('is-article-visible')) return;
-                            scrollY = window.pageYOffset;
-                            if (scrollY < window.innerHeight * 1.2) {
-                                header.style.transform = 'translateY(' + scrollY * 0.3 + 'px)';
-                                header.style.opacity = Math.max(0, 1 - scrollY / (window.innerHeight * 0.9));
-                            }
+                            scrolling = true;
+                            clearTimeout(scrollTimer);
+                            scrollTimer = setTimeout(function() { scrolling = false; }, 120);
                         }, { passive: true });
-                        window.addEventListener('hashchange', function() {
-                            if (!location.hash || location.hash === '#') resetHeader();
-                        });
-                        document.addEventListener('click', function(e) {
-                            if (e.target.closest && e.target.closest('.close')) resetHeader();
-                        });
                         loop();
                     }
                 })();
@@ -744,7 +879,7 @@
                     window.addEventListener('resize', resize);
 
                     // The scope is a small synth. Across sets the note (a C major pentatonic scale over
-                    // three octaves, so any gesture is in key); up and down set the volume.
+                    // two octaves, so any gesture is in key); up and down set the volume.
                     // Sound is opt-in, and it only plays while the pad is pressed or Space is held.
                     var soundBtn = box.querySelector('.scope-sound');
                     var hint = box.querySelector('.scope-hint');
@@ -752,18 +887,18 @@
                     var audio = null, osc = null, gainNode = null, echoGain = null;
                     var soundOn = false, playing = false, wave = 'triangle', echoOn = false;
                     var px = 0.4, py = 0.5;
-                    var SCALE = [0, 2, 4, 7, 9], NAMES = ['C', 'D', 'E', 'G', 'A'], STEPS = 16;
+                    var SCALE = [0, 2, 4, 7, 9], NAMES = ['C', 'D', 'E', 'G', 'A'], STEPS = 11;
 
                     function note() {
                         var step = Math.round(px * (STEPS - 1));
                         var octave = Math.floor(step / 5), degree = step % 5;
                         return {
-                            hz: 130.81 * Math.pow(2, octave + SCALE[degree] / 12), // from C3
-                            name: NAMES[degree] + (3 + octave)
+                            hz: 261.63 * Math.pow(2, octave + SCALE[degree] / 12), // from C4: phone speakers carry little below it
+                            name: NAMES[degree] + (4 + octave)
                         };
                     }
 
-                    function level() { return 0.05 + (1 - py) * 0.2; }
+                    function level() { return 0.08 + (1 - py) * 0.27; }
 
                     function idleHint() {
                         return soundOn ? 'Press and drag to play' : 'Drag to shape the wave';
@@ -791,7 +926,7 @@
 
                     function startTone() {
                         if (!soundOn || !audio || playing) return;
-                        if (audio.state === 'suspended') audio.resume();
+                        wake();
                         playing = true;
                         update();
                     }
@@ -826,6 +961,8 @@
                     ['pointerup', 'pointercancel'].forEach(function(type) {
                         box.addEventListener(type, stopTone);
                     });
+                    // A touch that ends is the gesture every mobile browser accepts for starting audio
+                    box.addEventListener('touchend', function() { if (soundOn) wake(); }, { passive: true });
                     box.addEventListener('pointerleave', rest);
 
                     // Keyboard: arrows move the note and the volume, Space plays while held
@@ -848,9 +985,13 @@
 
                     document.addEventListener('visibilitychange', function() { if (document.hidden) stopTone(); });
                     window.addEventListener('hashchange', stopTone);
+                    // The silent clip that holds the playback session only runs while this view is open
+                    window.addEventListener('hashchange', function() { if (soundOn) window.siteAudio.hold('synth', location.hash === '#intro'); });
+
+                    function wake() { window.siteAudio.wake(); }
 
                     function buildSynth(AudioCtor) {
-                        audio = new AudioCtor();
+                        audio = window.siteAudio.context();
                         osc = audio.createOscillator();
                         osc.type = wave;
                         var filter = audio.createBiquadFilter();
@@ -888,8 +1029,9 @@
                         } else {
                             soundBtn.addEventListener('click', function() {
                                 soundOn = !soundOn;
+                                window.siteAudio.hold('synth', soundOn);
                                 if (soundOn && !audio) buildSynth(AudioCtor);
-                                if (soundOn && audio.state === 'suspended') audio.resume();
+                                if (soundOn) wake();
                                 if (!soundOn) stopTone();
                                 box.classList.toggle('is-live', soundOn);
                                 soundBtn.textContent = soundOn ? 'Turn sound off' : 'Turn sound on';
