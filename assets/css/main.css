@@ -2251,7 +2251,7 @@ ul.icons li a:focus-visible { border-radius: 100%; }
 	background: rgba(14, 12, 10, 0.7);
 	color: var(--muted) !important;
 }
-.bio-scope .scope-sound[aria-pressed="true"] {
+.bio-scope.is-live .scope-sound {
 	border-color: var(--gold);
 	color: var(--gold) !important;
 }
@@ -2266,7 +2266,7 @@ ul.icons li a:focus-visible { border-radius: 100%; }
 @media screen and (max-width: 736px) {
 	#header .proof { gap: 0.6rem; max-width: 344px; margin-top: 1.5rem; }
 	#header .proof-kind { letter-spacing: 0.08em; }
-	.scope-hint { letter-spacing: 0.08em; max-width: calc(100% - 9rem); line-height: 1.5; }
+	.scope-hint { letter-spacing: 0.08em; max-width: calc(100% - 11.5rem); line-height: 1.5; }
 }
 
 /* ---- Fold pass: the proof row belongs in the first screen ---------- */
@@ -2275,7 +2275,7 @@ ul.icons li a:focus-visible { border-radius: 100%; }
 #header .content .inner p:last-child { margin-bottom: 0; }
 
 /* Short laptop viewports: spend less height above the proof row */
-@media screen and (min-width: 737px) and (max-height: 760px) {
+@media screen and (min-width: 737px) and (max-height: 860px) {
 	#header { padding-top: 1.25rem; padding-bottom: 1.25rem; }
 	#header .logo { width: 3.25rem; height: 3.25rem; margin-bottom: 0.9rem; }
 	#header .logo img { width: 1.5rem; height: 1.5rem; }
@@ -2289,3 +2289,107 @@ ul.icons li a:focus-visible { border-radius: 100%; }
 
 /* Contact: say what a first message needs, so starting costs less */
 #main article .field-hint { margin: -0.25rem 0 0.6rem; font-size: 0.9rem; color: var(--muted); }
+
+/* ---- Audience switch: hiring teams and clients each get their route first ---- */
+
+#header .audience {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem 1rem;
+	margin-top: 1.25rem;
+	animation: rise 0.8s ease 0.7s both;
+}
+#header .audience[hidden] { display: none; }
+.audience-label {
+	font-family: var(--mono);
+	font-size: max(11px, 0.7rem);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.audience-switch { display: flex; gap: 0.5rem; }
+.audience-switch button {
+	padding: 0 1rem;
+	letter-spacing: 0.16em;
+	text-indent: 0.16em;
+	color: var(--text) !important;
+}
+.audience-switch button:hover { color: var(--gold) !important; }
+.audience-switch button[aria-pressed="true"] {
+	border-color: var(--gold);
+	background-color: rgba(217, 164, 65, 0.07);
+	color: var(--gold) !important;
+}
+#header .audience-status {
+	flex: 1 1 100%;
+	margin: 0;
+	font-size: max(12px, 0.8rem);
+	line-height: 1.4;
+	color: var(--muted);
+}
+
+/* The route that matters to this visitor carries the gold */
+body[data-audience="hiring"] #header nav ul li a[href="resume.pdf"],
+body[data-audience="client"] #header nav ul li a[href="#contact"] { color: var(--gold); }
+
+/* Whichever project group leads sits flush under the jump row */
+#main article .project-sets > .project-set:first-child .project-group { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+	#header .audience { animation: none; }
+}
+
+@media screen and (max-width: 736px) {
+	#header .audience { width: 100%; max-width: 344px; margin-top: 1rem; }
+	.audience-label { flex: 1 1 100%; }
+	.audience-switch { width: 100%; }
+	.audience-switch button { flex: 1 1 0; min-width: 0; padding: 0 0.25rem; letter-spacing: 0.08em; text-indent: 0.08em; }
+}
+
+/* ---- Scope as a synth ---------------------------------------------- */
+
+/* With sound on the pad owns the gesture, so a vertical drag sets volume instead of scrolling */
+.bio-scope.is-live { touch-action: none; border-color: var(--gold-soft); }
+.bio-scope { -webkit-user-select: none; user-select: none; }
+.bio-scope:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Controls appear only once sound is on */
+.synth-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.75rem;
+	margin: -1rem 0 1.75rem;
+}
+.synth-controls[hidden] { display: none; }
+.synth-label {
+	font-family: var(--mono);
+	font-size: max(11px, 0.7rem);
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.synth-waves { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.synth-controls button {
+	padding: 0 0.9rem;
+	letter-spacing: 0.14em;
+	text-indent: 0.14em;
+	color: var(--muted) !important;
+}
+.synth-controls button:hover { color: var(--gold) !important; }
+.synth-controls button[aria-pressed="true"] {
+	border-color: var(--gold);
+	background-color: rgba(217, 164, 65, 0.07);
+	color: var(--gold) !important;
+}
+.synth-echo { margin-left: auto; }
+
+@media screen and (max-width: 540px) {
+	.synth-label { flex: 1 1 100%; }
+	.synth-waves { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+	.synth-echo { margin-left: 0; width: 100%; }
+}

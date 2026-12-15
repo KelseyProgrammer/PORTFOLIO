@@ -173,6 +173,8 @@ The landing screen is a single centred column: logo, a text block framed by a ha
 - **Touch targets:** nav rows, buttons, Close, and icon links are at least 44px, set in pixels because the root size shrinks on phones.
 - **Jump row:** the work view opens with three ghost buttons that scroll to its groups.
 - **Work view:** projects sit in three labelled groups (own products, client work, team and earlier projects), each a mono uppercase label in Paper above its cards.
+- **Audience switch:** two ghost buttons under the hero ("Hire an engineer", "Start a project") with a one-line status beneath. The pressed one takes a gold border, gold text, and a faint gold tint; pressing it again returns to neutral. A choice reorders the proof row and project groups, swaps which closing action is primary, narrows the contact copy, and turns that visitor's nav cell gold. Nothing is hidden in either mode. The choice lasts for the browser session.
+- **Scope synth:** the Who I am oscilloscope is a playable pad once sound is turned on. Across sets the note (C major pentatonic, C3 to C6), up and down set the volume, and the hint line shows the note while it sounds. A control row (Wave: sine, triangle, saw, square; Echo) appears under the scope only while sound is on, and the trace draws the chosen waveform. Sound is opt-in and plays only while the pad is pressed or Space is held.
 - **Close:** every panel has a Close at the top right and another at the bottom.
 
 ## Elevation & Depth

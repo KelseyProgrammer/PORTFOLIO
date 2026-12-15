@@ -185,6 +185,14 @@
                         <p>Founder of <a href="https://amentaudio.com">Ament Audio</a> and <a href="https://amenttech.com">Ament Home &amp; Tech</a>, open to full-time roles and freelance projects. Take a look around or <a href="#contact">get in touch</a>.</p>
                     </div>
                 </div>
+                <div class="audience" role="group" aria-labelledby="audience-label" hidden>
+                    <span class="audience-label" id="audience-label">I'm here to</span>
+                    <div class="audience-switch">
+                        <button type="button" data-audience="hiring" aria-pressed="false">Hire an engineer</button>
+                        <button type="button" data-audience="client" aria-pressed="false">Start a project</button>
+                    </div>
+                    <p class="audience-status" role="status" data-text-hiring="Leading with the resume, my own products, and team work." data-text-client="Leading with client work and how to start a conversation.">Pick one and the site leads with what you need.</p>
+                </div>
                 <nav>
                     <ul>
                         <li><a href="#intro">Who I am</a></li>
@@ -193,7 +201,7 @@
                         <li><a href="resume.pdf">Resume (PDF)</a></li>
                     </ul>
                 </nav>
-                <ul class="proof" aria-label="Three kinds of work">
+                <ul class="proof" aria-label="Three kinds of work" data-reorder>
                     <li><a href="#work" data-group="g-own"><img src="images/amentaudio-thumb.jpg" alt="" width="800" height="480"><span class="proof-kind">My own products</span><span class="proof-count">2 companies, founded and built</span></a></li>
                     <li><a href="#work" data-group="g-client"><img src="images/kindred-thumb.jpg" alt="" width="800" height="480"><span class="proof-kind">Client work</span><span class="proof-count">4 sites and marketplaces</span></a></li>
                     <li><a href="#work" data-group="g-team"><img src="images/pulse-thumb.jpg" alt="" width="800" height="480"><span class="proof-kind">Team and earlier projects</span><span class="proof-count">3 collaborative builds</span></a></li>
@@ -206,11 +214,21 @@
                 <!-- Intro Article -->
                 <article id="intro">
                     <h2 class="major">Who I am</h2>
-                    <div class="bio-scope">
+                    <div class="bio-scope" tabindex="0" role="group" aria-label="Synth pad. Turn sound on, then press and drag to play: left and right set the note, up and down set the volume. From the keyboard, hold Space and use the arrow keys.">
                         <canvas id="bio-scope-canvas" aria-hidden="true"></canvas>
                         <span class="bio-scope-label">input: music &nbsp;&middot;&nbsp; output: software</span>
                         <span class="scope-hint">Drag to shape the wave</span>
-                        <button type="button" class="scope-sound" aria-pressed="false">Sound off</button>
+                        <button type="button" class="scope-sound">Turn sound on</button>
+                    </div>
+                    <div class="synth-controls" role="group" aria-label="Synth controls" hidden>
+                        <span class="synth-label" id="synth-wave-label">Wave</span>
+                        <div class="synth-waves" role="group" aria-labelledby="synth-wave-label">
+                            <button type="button" data-wave="sine" aria-pressed="false">Sine</button>
+                            <button type="button" data-wave="triangle" aria-pressed="true">Triangle</button>
+                            <button type="button" data-wave="sawtooth" aria-pressed="false">Saw</button>
+                            <button type="button" data-wave="square" aria-pressed="false">Square</button>
+                        </div>
+                        <button type="button" class="synth-echo" aria-pressed="false">Echo</button>
                     </div>
                     <p>I'm Christopher Ament, a full-stack engineer in St. Augustine, Florida. I build things end to end: real-time audio plugins in C++, web platforms for the two businesses I run, and sites and marketplaces for clients.</p>
 
@@ -219,19 +237,21 @@
                     <p>That is why I care about the whole product and not only the part on screen: the DSP and the storefront, the booking flow and the install it books. Away from the keyboard I'm still a musician and audio engineer, and a husband and father.</p>
 
                     <ul class="panel-actions">
-                        <li><a class="button primary" href="resume.pdf">View resume (PDF)</a></li>
-                        <li><a class="button" href="#work">See what I've built</a></li>
+                        <li data-lead="default hiring"><a class="button primary" href="resume.pdf">View resume (PDF)</a></li>
+                        <li data-lead="client"><a class="button" href="#work">See what I've built</a></li>
                     </ul>
                 </article>
 
                 <!-- Work Article -->
                 <article id="work">
                     <h2 class="major">What I've built</h2>
-                    <nav class="group-index" aria-label="Jump to a group of projects">
+                    <nav class="group-index" aria-label="Jump to a group of projects" data-reorder>
                         <button type="button" data-group="g-own">My own products</button>
                         <button type="button" data-group="g-client">Client work</button>
                         <button type="button" data-group="g-team">Team and earlier projects</button>
                     </nav>
+                    <div class="project-sets" data-reorder>
+                    <div class="project-set" data-group="g-own">
                     <h3 class="project-group" id="g-own">My own products</h3>
                     <ol class="goals featured" aria-labelledby="g-own">
                         <li><a href="https://amentaudio.com" tabindex="-1" aria-hidden="true">
@@ -247,6 +267,8 @@
                             <p>The customer platform for my licensed smart-home, security, and network installation business in Greater St. Augustine. I built the service catalog, booking, and care-plan subscriptions, and I run the business behind it.</p>
                             <p class="project-dest">Live site <span aria-hidden="true">&nearr;</span></p></div></li>
                     </ol>
+                    </div>
+                    <div class="project-set" data-group="g-client">
                     <h3 class="project-group" id="g-client">Client work</h3>
                     <ol class="goals" aria-labelledby="g-client">
                         <li><a href="https://www.growkindred.com/" tabindex="-1" aria-hidden="true">
@@ -274,6 +296,8 @@
                             <p>A website I built for a premium salon in Agoura Hills, with service showcases, appointment booking, and a gallery.</p>
                             <p class="project-dest">Live site <span aria-hidden="true">&nearr;</span></p></div></li>
                     </ol>
+                    </div>
+                    <div class="project-set" data-group="g-team">
                     <h3 class="project-group" id="g-team">Team and earlier projects</h3>
                     <ol class="goals" aria-labelledby="g-team">
                         <li><a href="https://venu-nine.vercel.app/" tabindex="-1" aria-hidden="true">
@@ -295,23 +319,25 @@
                             <p>A real-time project management tool serving over 100 users, built with 100Devs: Socket.IO task updates, Google OAuth, and in-app chat.</p>
                             <p class="project-dest">Live demo <span aria-hidden="true">&nearr;</span></p></div></li>
                     </ol>
+                    </div>
+                    </div>
                     <!-- Client testimonials — uncomment once real quotes arrive (verbatim, with permission):
                     <ul class="testimonials">
                         <li><blockquote>"QUOTE"</blockquote><cite>&mdash; Juandito, juanditobandito.com</cite></li>
                         <li><blockquote>"QUOTE"</blockquote><cite>&mdash; Spectral Salon, Agoura Hills</cite></li>
                     </ul>
                     -->
-                    <p class="project-cta">Want something like this for your own business or idea?</p>
+                    <p class="project-cta" data-text-hiring="Hiring for work like this?">Want something like this for your own business or idea?</p>
                     <ul class="panel-actions">
-                        <li><a class="button primary" href="#contact">Start a conversation</a></li>
-                        <li><a class="button" href="resume.pdf">View resume (PDF)</a></li>
+                        <li data-lead="default client"><a class="button primary" href="#contact">Start a conversation</a></li>
+                        <li data-lead="hiring"><a class="button" href="resume.pdf">View resume (PDF)</a></li>
                     </ul>
                 </article>
 
                 <!-- Contact Article -->
                 <article id="contact">
                     <h2 class="major">How to reach me</h2>
-                    <h3>I'm open to full-time engineering roles and new freelance projects.</h3>
+                    <h3 data-text-hiring="I'm open to full-time engineering roles." data-text-client="I'm open to new freelance projects.">I'm open to full-time engineering roles and new freelance projects.</h3>
                     <p>Email me at <a href="mailto:Chrisament45@gmail.com">Chrisament45@gmail.com</a>, or send a message here.</p>
                     <form method="post" action="https://getform.io/f/bnlqqwob">
                         <div class="fields">
@@ -325,7 +351,7 @@
                             </div>
                             <div class="field">
                                 <label for="message">Message</label>
-                                <p class="field-hint" id="message-hint">A sentence or two about the role or the project is enough to start.</p>
+                                <p class="field-hint" id="message-hint" data-text-hiring="A sentence or two about the role is enough to start." data-text-client="A sentence or two about the project is enough to start.">A sentence or two about the role or the project is enough to start.</p>
                                 <textarea name="message" id="message" rows="4" aria-describedby="message-hint" required></textarea>
                             </div>
                         </div>
@@ -397,6 +423,76 @@
 				});
 			});
 		</script>
+            <script>
+                // Audience switch: the visitor says why they are here and the site leads with that.
+                // Nothing is hidden in either mode; groups, actions, and a few lines of copy reorder.
+                (function() {
+                    var box = document.querySelector('.audience');
+                    if (!box) return;
+                    var buttons = box.querySelectorAll('button[data-audience]');
+                    var ORDER = {
+                        'default': ['g-own', 'g-client', 'g-team'],
+                        hiring: ['g-own', 'g-team', 'g-client'],
+                        client: ['g-client', 'g-own', 'g-team']
+                    };
+                    var swaps = document.querySelectorAll('[data-text-hiring], [data-text-client]');
+                    swaps.forEach(function(el) { el.setAttribute('data-text-default', el.textContent); });
+
+                    function groupOf(el) {
+                        if (el.dataset.group) return el.dataset.group;
+                        var inner = el.querySelector('[data-group]');
+                        return inner ? inner.dataset.group : null;
+                    }
+
+                    function apply(mode) {
+                        var key = mode || 'default';
+                        if (mode) document.body.setAttribute('data-audience', mode);
+                        else document.body.removeAttribute('data-audience');
+
+                        buttons.forEach(function(b) {
+                            b.setAttribute('aria-pressed', b.dataset.audience === mode ? 'true' : 'false');
+                        });
+
+                        swaps.forEach(function(el) {
+                            var text = el.getAttribute('data-text-' + key) || el.getAttribute('data-text-default');
+                            if (el.textContent !== text) el.textContent = text;
+                        });
+
+                        document.querySelectorAll('[data-reorder]').forEach(function(list) {
+                            var items = Array.prototype.slice.call(list.children);
+                            ORDER[key].forEach(function(group) {
+                                items.forEach(function(item) { if (groupOf(item) === group) list.appendChild(item); });
+                            });
+                        });
+
+                        document.querySelectorAll('.panel-actions').forEach(function(list) {
+                            var items = Array.prototype.slice.call(list.children);
+                            items.forEach(function(item) {
+                                var leads = (' ' + (item.getAttribute('data-lead') || '') + ' ').indexOf(' ' + key + ' ') !== -1;
+                                var link = item.querySelector('.button');
+                                if (link) link.classList.toggle('primary', leads);
+                                if (leads) list.insertBefore(item, list.firstChild);
+                            });
+                        });
+
+                        try {
+                            if (mode) sessionStorage.setItem('audience', mode);
+                            else sessionStorage.removeItem('audience');
+                        } catch (e) {}
+                    }
+
+                    buttons.forEach(function(b) {
+                        b.addEventListener('click', function() {
+                            apply(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.audience);
+                        });
+                    });
+
+                    box.hidden = false;
+                    var saved = null;
+                    try { saved = sessionStorage.getItem('audience'); } catch (e) {}
+                    if (saved === 'hiring' || saved === 'client') apply(saved);
+                })();
+            </script>
             <script>
                 // Contact form: send in place, report the outcome in words, never lose the typed message
                 (function() {
@@ -624,7 +720,7 @@
                 })();
             </script>
             <script>
-                // Bio oscilloscope: idle breathing wave; follows the cursor on hover
+                // Bio oscilloscope: idle breathing wave; follows the cursor on hover; playable as a synth with sound on
                 (function() {
                     if (location.search.indexOf('noanim') !== -1) return;
                     var box = document.querySelector('.bio-scope');
@@ -647,56 +743,143 @@
                     resize();
                     window.addEventListener('resize', resize);
 
-                    // Pointer position sets pitch (left low, right high) and gain (up loud, down quiet).
-                    // With sound switched on, pressing and dragging plays the same wave as a tone.
+                    // The scope is a small synth. Across sets the note (a C major pentatonic scale over
+                    // three octaves, so any gesture is in key); up and down set the volume.
+                    // Sound is opt-in, and it only plays while the pad is pressed or Space is held.
                     var soundBtn = box.querySelector('.scope-sound');
                     var hint = box.querySelector('.scope-hint');
-                    var audio = null, osc = null, gainNode = null;
-                    var soundOn = false, playing = false;
+                    var controls = document.querySelector('.synth-controls');
+                    var audio = null, osc = null, gainNode = null, echoGain = null;
+                    var soundOn = false, playing = false, wave = 'triangle', echoOn = false;
+                    var px = 0.4, py = 0.5;
+                    var SCALE = [0, 2, 4, 7, 9], NAMES = ['C', 'D', 'E', 'G', 'A'], STEPS = 16;
 
-                    function setFromPointer(e) {
-                        var r = box.getBoundingClientRect();
-                        var px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-                        var py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+                    function note() {
+                        var step = Math.round(px * (STEPS - 1));
+                        var octave = Math.floor(step / 5), degree = step % 5;
+                        return {
+                            hz: 130.81 * Math.pow(2, octave + SCALE[degree] / 12), // from C3
+                            name: NAMES[degree] + (3 + octave)
+                        };
+                    }
+
+                    function level() { return 0.05 + (1 - py) * 0.2; }
+
+                    function idleHint() {
+                        return soundOn ? 'Press and drag to play' : 'Drag to shape the wave';
+                    }
+
+                    function update() {
                         hover = true;
                         targetFreq = 1 + px * 7;
                         targetAmp = 0.15 + (1 - py) * 0.75;
                         if (playing) {
-                            osc.frequency.setTargetAtTime(110 * Math.pow(2, px * 3), audio.currentTime, 0.03); // A2 to A5
-                            gainNode.gain.setTargetAtTime(0.02 + (1 - py) * 0.10, audio.currentTime, 0.03);
+                            var n = note();
+                            osc.frequency.setTargetAtTime(n.hz, audio.currentTime, 0.015);
+                            gainNode.gain.setTargetAtTime(level(), audio.currentTime, 0.03);
+                            if (hint) hint.textContent = n.name + ' \u00b7 ' + Math.round(n.hz) + ' Hz';
                         }
                         if (reduceMotion) { resize(); draw(); }
+                    }
+
+                    function setFromPointer(e) {
+                        var r = box.getBoundingClientRect();
+                        px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+                        py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+                        update();
                     }
 
                     function startTone() {
                         if (!soundOn || !audio || playing) return;
                         if (audio.state === 'suspended') audio.resume();
                         playing = true;
+                        update();
                     }
 
                     function stopTone() {
                         if (!playing) return;
                         playing = false;
-                        gainNode.gain.setTargetAtTime(0, audio.currentTime, 0.05);
+                        gainNode.gain.setTargetAtTime(0, audio.currentTime, 0.06);
+                        if (hint) hint.textContent = idleHint();
                     }
 
-                    box.addEventListener('pointermove', setFromPointer);
-                    box.addEventListener('pointerdown', function(e) {
-                        if (e.target.closest && e.target.closest('.scope-sound')) return;
-                        startTone();
-                        setFromPointer(e);
-                    });
-                    ['pointerup', 'pointercancel'].forEach(function(type) {
-                        box.addEventListener(type, stopTone);
-                    });
-                    box.addEventListener('pointerleave', function() {
+                    function rest() {
                         stopTone();
                         hover = false;
                         targetAmp = 0.3;
                         targetFreq = 2.2;
+                    }
+
+                    function onControl(e) {
+                        return e.target.closest && e.target.closest('.scope-sound');
+                    }
+
+                    box.addEventListener('pointermove', setFromPointer);
+                    box.addEventListener('pointerdown', function(e) {
+                        if (onControl(e)) return;
+                        if (soundOn && box.setPointerCapture) {
+                            try { box.setPointerCapture(e.pointerId); } catch (err) {}
+                        }
+                        setFromPointer(e);
+                        startTone();
                     });
+                    ['pointerup', 'pointercancel'].forEach(function(type) {
+                        box.addEventListener(type, stopTone);
+                    });
+                    box.addEventListener('pointerleave', rest);
+
+                    // Keyboard: arrows move the note and the volume, Space plays while held
+                    box.addEventListener('keydown', function(e) {
+                        if (e.target !== box) return;
+                        var k = e.key;
+                        if (k === 'ArrowRight') px = Math.min(1, px + 1 / (STEPS - 1));
+                        else if (k === 'ArrowLeft') px = Math.max(0, px - 1 / (STEPS - 1));
+                        else if (k === 'ArrowUp') py = Math.max(0, py - 0.1);
+                        else if (k === 'ArrowDown') py = Math.min(1, py + 0.1);
+                        else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); startTone(); return; }
+                        else return;
+                        e.preventDefault();
+                        update();
+                    });
+                    box.addEventListener('keyup', function(e) {
+                        if (e.key === ' ' || e.key === 'Spacebar') stopTone();
+                    });
+                    box.addEventListener('blur', rest);
+
                     document.addEventListener('visibilitychange', function() { if (document.hidden) stopTone(); });
                     window.addEventListener('hashchange', stopTone);
+
+                    function buildSynth(AudioCtor) {
+                        audio = new AudioCtor();
+                        osc = audio.createOscillator();
+                        osc.type = wave;
+                        var filter = audio.createBiquadFilter();
+                        filter.type = 'lowpass';
+                        filter.frequency.value = 2600;
+                        gainNode = audio.createGain();
+                        gainNode.gain.value = 0;
+                        // Echo: a feedback delay, silent until switched on
+                        var delay = audio.createDelay(1);
+                        delay.delayTime.value = 0.28;
+                        var feedback = audio.createGain();
+                        feedback.gain.value = 0.45;
+                        echoGain = audio.createGain();
+                        echoGain.gain.value = 0;
+                        // Limiter so no setting can get loud
+                        var limiter = audio.createDynamicsCompressor();
+                        limiter.threshold.value = -14;
+                        limiter.ratio.value = 12;
+                        osc.connect(filter);
+                        filter.connect(gainNode);
+                        gainNode.connect(limiter);
+                        gainNode.connect(delay);
+                        delay.connect(feedback);
+                        feedback.connect(delay);
+                        delay.connect(echoGain);
+                        echoGain.connect(limiter);
+                        limiter.connect(audio.destination);
+                        osc.start();
+                    }
 
                     if (soundBtn) {
                         var AudioCtor = window.AudioContext || window.webkitAudioContext;
@@ -705,26 +888,42 @@
                         } else {
                             soundBtn.addEventListener('click', function() {
                                 soundOn = !soundOn;
-                                if (soundOn && !audio) {
-                                    audio = new AudioCtor();
-                                    osc = audio.createOscillator();
-                                    osc.type = 'triangle';
-                                    var filter = audio.createBiquadFilter();
-                                    filter.type = 'lowpass';
-                                    filter.frequency.value = 1800;
-                                    gainNode = audio.createGain();
-                                    gainNode.gain.value = 0;
-                                    osc.connect(filter);
-                                    filter.connect(gainNode);
-                                    gainNode.connect(audio.destination);
-                                    osc.start();
-                                }
+                                if (soundOn && !audio) buildSynth(AudioCtor);
+                                if (soundOn && audio.state === 'suspended') audio.resume();
                                 if (!soundOn) stopTone();
-                                soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-                                soundBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
-                                if (hint) hint.textContent = soundOn ? 'Press and drag to play' : 'Drag to shape the wave';
+                                box.classList.toggle('is-live', soundOn);
+                                soundBtn.textContent = soundOn ? 'Turn sound off' : 'Turn sound on';
+                                if (controls) controls.hidden = !soundOn;
+                                if (hint) hint.textContent = idleHint();
                             });
                         }
+                    }
+
+                    if (controls) {
+                        var waveButtons = controls.querySelectorAll('[data-wave]');
+                        waveButtons.forEach(function(b) {
+                            b.addEventListener('click', function() {
+                                wave = b.dataset.wave;
+                                if (osc) osc.type = wave;
+                                waveButtons.forEach(function(o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+                                if (reduceMotion) { resize(); draw(); }
+                            });
+                        });
+                        var echoBtn = controls.querySelector('.synth-echo');
+                        if (echoBtn) echoBtn.addEventListener('click', function() {
+                            echoOn = !echoOn;
+                            echoBtn.setAttribute('aria-pressed', echoOn ? 'true' : 'false');
+                            if (echoGain) echoGain.gain.setTargetAtTime(echoOn ? 0.5 : 0, audio.currentTime, 0.05);
+                        });
+                    }
+
+                    // The trace draws the chosen waveform, so what you see is what you hear
+                    function shape(p) {
+                        var sn = Math.sin(p);
+                        if (wave === 'triangle') return Math.asin(sn) * 2 / Math.PI;
+                        if (wave === 'square') return Math.max(-1, Math.min(1, sn * 6)) * 0.8;
+                        if (wave === 'sawtooth') { var c = p / (Math.PI * 2); return 2 * (c - Math.floor(c + 0.5)) * 0.85; }
+                        return sn;
                     }
 
                     function draw() {
@@ -750,7 +949,7 @@
                         ctx.beginPath();
                         for (var x = 0; x <= W; x += 2) {
                             var u = x / W;
-                            var y = H / 2 + Math.sin(u * freq * Math.PI * 2 + (t - 0.35) * 2.2) * A * Math.sin(Math.PI * u);
+                            var y = H / 2 + shape(u * freq * Math.PI * 2 + (t - 0.35) * 2.2) * A * Math.sin(Math.PI * u);
                             if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
                         }
                         ctx.stroke();
@@ -764,7 +963,7 @@
                         for (var x2 = 0; x2 <= W; x2 += 2) {
                             var u2 = x2 / W;
                             var y2 = H / 2
-                                + Math.sin(u2 * freq * Math.PI * 2 + t * 2.2) * A * Math.sin(Math.PI * u2)
+                                + shape(u2 * freq * Math.PI * 2 + t * 2.2) * A * Math.sin(Math.PI * u2)
                                 + Math.sin(u2 * freq * 6.3 * Math.PI + t * 3.1) * A * 0.12;
                             if (x2 === 0) ctx.moveTo(x2, y2); else ctx.lineTo(x2, y2);
                         }
