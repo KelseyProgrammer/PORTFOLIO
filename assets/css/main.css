@@ -2377,3 +2377,54 @@ ul.icons li a:focus-visible { border-radius: 100%; }
 @media (prefers-reduced-motion: reduce) {
 	#header .strum-sound { animation: none; transform: translateY(-50%); }
 }
+
+/* ---- Step sequencer -------------------------------------------------- */
+
+.sequencer { margin: -0.75rem 0 1.75rem; }
+.sequencer[hidden] { display: none; }
+.seq-bar { display: flex; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.6rem; }
+.seq-bar .synth-label { margin-right: auto; }
+.seq-bar button {
+	padding: 0 0.9rem;
+	letter-spacing: 0.14em;
+	text-indent: 0.14em;
+	color: var(--muted) !important;
+}
+.seq-bar button:hover { color: var(--gold) !important; }
+.seq-bar .seq-play[aria-pressed="true"] {
+	border-color: var(--gold);
+	background-color: rgba(217, 164, 65, 0.07);
+	color: var(--gold) !important;
+}
+.seq-grid {
+	display: grid;
+	grid-template-columns: 2rem repeat(8, minmax(0, 1fr));
+	gap: 4px;
+	align-items: center;
+}
+.seq-note {
+	font-family: var(--mono);
+	font-size: max(11px, 0.62rem);
+	letter-spacing: 0.08em;
+	color: var(--muted);
+}
+.seq-grid .seq-cell {
+	height: 30px;
+	min-width: 0;
+	padding: 0;
+	border-radius: 2px;
+	background-color: rgba(233, 218, 189, 0.03);
+	transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.seq-grid .seq-cell:nth-of-type(8n + 5) { margin-left: 4px; } /* a breath between the two halves of the bar */
+.seq-grid .seq-cell:hover { border-color: var(--gold-soft); }
+.seq-grid .seq-cell[aria-pressed="true"] { background-color: rgba(217, 164, 65, 0.5); border-color: var(--gold-soft); }
+.seq-grid .seq-cell.is-now { border-color: var(--text); }
+.seq-grid .seq-cell.is-now[aria-pressed="true"] { background-color: var(--gold); border-color: var(--gold); }
+#main article .seq-help { margin: 0.6rem 0 0; font-size: max(12px, 0.8rem); color: var(--muted); }
+
+@media screen and (max-width: 540px) {
+	.seq-grid { grid-template-columns: 1.6rem repeat(8, minmax(0, 1fr)); gap: 3px; }
+	.seq-grid .seq-cell { height: 40px; }
+	.seq-grid .seq-cell:nth-of-type(8n + 5) { margin-left: 3px; }
+}

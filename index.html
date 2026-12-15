@@ -225,6 +225,15 @@
                         </div>
                         <button type="button" class="synth-echo" aria-pressed="false">Echo</button>
                     </div>
+                    <div class="sequencer" hidden>
+                        <div class="seq-bar">
+                            <span class="synth-label" id="seq-label">Sequencer</span>
+                            <button type="button" class="seq-play" aria-pressed="false">Play</button>
+                            <button type="button" class="seq-clear">Clear</button>
+                        </div>
+                        <div class="seq-grid" role="group" aria-labelledby="seq-label" aria-describedby="seq-help"></div>
+                        <p class="seq-help" id="seq-help">Eight steps across, five notes down. Tap squares to write a loop; arrow keys move between them.</p>
+                    </div>
                     <p>I'm Christopher Ament, a full-stack engineer in St. Augustine, Florida. I build things end to end: real-time audio plugins in C++, web platforms for the two businesses I run, and sites and marketplaces for clients.</p>
 
                     <p>I came to software from music. I spent a decade performing and teaching guitar, and before that I pulled low-voltage wire, so Ament Audio and Ament Home &amp; Tech both grew out of work I had already done by hand. Writing code was the first thing that used all of it at once, and nothing has felt more right.</p>
@@ -884,7 +893,7 @@
                     var soundBtn = box.querySelector('.scope-sound');
                     var hint = box.querySelector('.scope-hint');
                     var controls = document.querySelector('.synth-controls');
-                    var audio = null, osc = null, gainNode = null, echoGain = null;
+                    var audio = null, osc = null, gainNode = null, echoGain = null, seqBus = null;
                     var soundOn = false, playing = false, wave = 'triangle', echoOn = false;
                     var px = 0.4, py = 0.5;
                     var SCALE = [0, 2, 4, 7, 9], NAMES = ['C', 'D', 'E', 'G', 'A'], STEPS = 11;
@@ -1019,6 +1028,12 @@
                         delay.connect(echoGain);
                         echoGain.connect(limiter);
                         limiter.connect(audio.destination);
+                        // The sequencer's notes join the same chain, so they share the echo and the limiter
+                        seqBus = audio.createBiquadFilter();
+                        seqBus.type = 'lowpass';
+                        seqBus.frequency.value = 2600;
+                        seqBus.connect(limiter);
+                        seqBus.connect(delay);
                         osc.start();
                     }
 
@@ -1033,6 +1048,8 @@
                                 if (soundOn && !audio) buildSynth(AudioCtor);
                                 if (soundOn) wake();
                                 if (!soundOn) stopTone();
+                                if (!soundOn) stopSeq();
+                                if (seqBox) seqBox.hidden = !soundOn;
                                 box.classList.toggle('is-live', soundOn);
                                 soundBtn.textContent = soundOn ? 'Turn sound off' : 'Turn sound on';
                                 if (controls) controls.hidden = !soundOn;
@@ -1057,6 +1074,135 @@
                             echoBtn.setAttribute('aria-pressed', echoOn ? 'true' : 'false');
                             if (echoGain) echoGain.gain.setTargetAtTime(echoOn ? 0.5 : 0, audio.currentTime, 0.05);
                         });
+                    }
+
+                    // ---- Step sequencer: eight steps, five notes, looping through the same wave and echo
+                    var seqBox = document.querySelector('.sequencer');
+                    var SEQ_NOTES = [['A4', 440], ['G4', 392], ['E4', 329.63], ['D4', 293.66], ['C4', 261.63]];
+                    var SEQ_STEPS = 8, STEP_SEC = 60 / 112 / 2;
+                    var START = [4, 2, 1, 0, 1, 2, 3, 2];            // a loop to start from: row lit at each step
+                    var cells = [], pattern = [], seqOn = false, seqStep = 0, seqNext = 0, seqTimer = null, seqShows = [];
+                    var seqPlay = seqBox && seqBox.querySelector('.seq-play');
+
+                    function blip(hz, when, level) {
+                        var o = audio.createOscillator(), g = audio.createGain();
+                        o.type = wave;
+                        o.frequency.value = hz;
+                        g.gain.setValueAtTime(0.0001, when);
+                        g.gain.linearRampToValueAtTime(level, when + 0.012);
+                        g.gain.exponentialRampToValueAtTime(0.0001, when + STEP_SEC * 1.6);
+                        o.connect(g);
+                        g.connect(seqBus);
+                        o.start(when);
+                        o.stop(when + STEP_SEC * 1.7);
+                    }
+
+                    function showStep(col) {
+                        for (var r = 0; r < SEQ_NOTES.length; r++) {
+                            for (var c = 0; c < SEQ_STEPS; c++) cells[r][c].classList.toggle('is-now', c === col);
+                        }
+                        if (col < 0) return;
+                        // the scope follows the loop: the highest lit note of the step sets the trace
+                        for (var top = 0; top < SEQ_NOTES.length; top++) {
+                            if (pattern[top][col]) {
+                                hover = true;
+                                targetFreq = 2 + (SEQ_NOTES.length - top) * 1.1;
+                                targetAmp = 0.7;
+                                if (reduceMotion) { resize(); draw(); }
+                                return;
+                            }
+                        }
+                        targetAmp = 0.2;
+                    }
+
+                    function seqTick() {
+                        while (seqNext < audio.currentTime + 0.1) {
+                            for (var r = 0; r < SEQ_NOTES.length; r++) {
+                                if (pattern[r][seqStep]) blip(SEQ_NOTES[r][1], seqNext, 0.16);
+                            }
+                            (function(col, at) {
+                                seqShows.push(setTimeout(function() { if (seqOn) showStep(col); }, Math.max(0, (at - audio.currentTime) * 1000)));
+                            })(seqStep, seqNext);
+                            if (seqShows.length > 16) seqShows.splice(0, 8);
+                            seqNext += STEP_SEC;
+                            seqStep = (seqStep + 1) % SEQ_STEPS;
+                        }
+                    }
+
+                    function startSeq() {
+                        if (!soundOn || !audio || seqOn) return;
+                        wake();
+                        seqOn = true;
+                        seqStep = 0;
+                        seqNext = audio.currentTime + 0.08;
+                        seqTimer = setInterval(seqTick, 25);
+                        seqTick();
+                        seqPlay.setAttribute('aria-pressed', 'true');
+                        seqPlay.textContent = 'Stop';
+                    }
+
+                    function stopSeq() {
+                        if (!seqOn) return;
+                        seqOn = false;
+                        clearInterval(seqTimer);
+                        seqShows.forEach(clearTimeout);
+                        seqShows = [];
+                        showStep(-1);
+                        hover = false;
+                        targetAmp = 0.3;
+                        targetFreq = 2.2;
+                        seqPlay.setAttribute('aria-pressed', 'false');
+                        seqPlay.textContent = 'Play';
+                    }
+
+                    if (seqBox) {
+                        var grid = seqBox.querySelector('.seq-grid');
+                        SEQ_NOTES.forEach(function(note, r) {
+                            var name = document.createElement('span');
+                            name.className = 'seq-note';
+                            name.setAttribute('aria-hidden', 'true');
+                            name.textContent = note[0];
+                            grid.appendChild(name);
+                            cells.push([]);
+                            pattern.push([]);
+                            for (var c = 0; c < SEQ_STEPS; c++) (function(c) {
+                                var on = START[c] === r;
+                                var b = document.createElement('button');
+                                b.type = 'button';
+                                b.className = 'seq-cell';
+                                b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                                b.setAttribute('aria-label', 'Step ' + (c + 1) + ', ' + note[0]);
+                                b.tabIndex = (r === 0 && c === 0) ? 0 : -1;
+                                b.addEventListener('click', function() {
+                                    pattern[r][c] = !pattern[r][c];
+                                    b.setAttribute('aria-pressed', pattern[r][c] ? 'true' : 'false');
+                                    if (pattern[r][c] && !seqOn && soundOn && audio) { wake(); blip(note[1], audio.currentTime + 0.01, 0.16); }
+                                });
+                                b.addEventListener('keydown', function(e) {
+                                    var nr = r, nc = c;
+                                    if (e.key === 'ArrowRight') nc = (c + 1) % SEQ_STEPS;
+                                    else if (e.key === 'ArrowLeft') nc = (c + SEQ_STEPS - 1) % SEQ_STEPS;
+                                    else if (e.key === 'ArrowDown') nr = Math.min(SEQ_NOTES.length - 1, r + 1);
+                                    else if (e.key === 'ArrowUp') nr = Math.max(0, r - 1);
+                                    else return;
+                                    e.preventDefault();
+                                    b.tabIndex = -1;
+                                    cells[nr][nc].tabIndex = 0;
+                                    cells[nr][nc].focus();
+                                });
+                                grid.appendChild(b);
+                                cells[r].push(b);
+                                pattern[r].push(on);
+                            })(c);
+                        });
+                        seqPlay.addEventListener('click', function() { if (seqOn) stopSeq(); else startSeq(); });
+                        seqBox.querySelector('.seq-clear').addEventListener('click', function() {
+                            for (var r = 0; r < SEQ_NOTES.length; r++) {
+                                for (var c = 0; c < SEQ_STEPS; c++) { pattern[r][c] = false; cells[r][c].setAttribute('aria-pressed', 'false'); }
+                            }
+                        });
+                        document.addEventListener('visibilitychange', function() { if (document.hidden) stopSeq(); });
+                        window.addEventListener('hashchange', stopSeq);
                     }
 
                     // The trace draws the chosen waveform, so what you see is what you hear
